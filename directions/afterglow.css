@@ -1,0 +1,51 @@
+.afterglow { background: #225581; color: #fff9eb; position: relative; isolation: isolate; }
+.landscape {
+  position: fixed; inset: 0; z-index: -1; background: url(art/valley.webp) center bottom / cover;
+}
+.landscape:before, .dusk, .stars { position: absolute; inset: 0; }
+.landscape:before {
+  content: ''; background: radial-gradient(ellipse at 50% 44%, #102a5c99, #10295735 55%, transparent 80%);
+}
+.dusk {
+  background: linear-gradient(180deg, #080d2c, #192242 50%, #9d4554 77%, #112843);
+  opacity: calc(.02 + .47 * var(--shade) + .49 * var(--time)); mix-blend-mode: multiply;
+}
+.stars { opacity: calc(var(--time) * 2 - .85); }
+.stars i {
+  position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #fff2ce;
+  box-shadow: 0 0 7px #fff; animation: sparkle 4s ease infinite;
+}
+@keyframes sparkle { 0%, 100% { opacity: .2; } 50% { opacity: .95; } }
+.afterglow section {
+  min-height: 108svh; display: flex; flex-direction: column; gap: 1.3em; align-items: center; justify-content: center;
+  padding: 14vh 7vw 19vh; font: clamp(21px,1.9vw,32px)/1.45 DM, sans-serif;
+  text-align: center; letter-spacing: -.035em;
+  text-shadow: 0 2px 18px #0b153e66;
+}
+.afterglow p { max-width: 26em; text-wrap: balance; }
+.afterglow h1, .afterglow h2 { font: 400 clamp(52px,6.6vw,140px)/1.02 Display,serif; max-width: 14em; letter-spacing: -.04em; text-wrap: balance; }
+.afterglow h1 { font-size: min(12.5vw,22svh); }
+.afterglow h2 em { color: #ffe5bf; }
+.afterglow section:nth-of-type(5) h2 { font-size: min(22vw,33svh); line-height: .9; }
+.afterglow .dawn {
+  position: relative; min-height: 100svh; padding: 9svh 7vw 30svh; gap: 1em;
+  font-size: clamp(19px,1.55vw,30px); font-weight: 450;
+}
+.dawn p { max-width: 28em; }
+.afterglow .contacts, .afterglow .down, .afterglow .back {
+  font: 500 clamp(15px,1.14vw,21px) DM,sans-serif; letter-spacing: -.01em;
+}
+.afterglow .contacts { margin-top: 1.1em; gap: 2em; }
+.afterglow .down { position: absolute; bottom: 8svh; left: 6vw; text-shadow: 0 1px 10px #111; }
+.afterglow .sky-questions { gap: 7vh; font: 4.3vw/1 Display,serif; }
+.sky-questions p:nth-child(odd) { align-self: start; text-align: left; max-width: 14em; }
+.sky-questions p:nth-child(even) { align-self: end; text-align: right; font-style: italic; max-width: 14em; }
+@media (max-width: 760px) {
+  .afterglow .dawn { padding: 8svh 6vw 30svh; font-size: 18px; }
+  .afterglow h1 { font-size: 21vw; }
+  .afterglow .down { left: 50%; translate: -50%; bottom: 16svh; white-space: nowrap; }
+  .afterglow .sky-questions { font-size: 9vw; }
+  .afterglow section { gap: 1.5em; }
+  .afterglow .contacts { gap: 1.35em; }
+  .landscape:before { background: linear-gradient(#102a5c44, #102a5c90 45%, #102a5c52 81%, transparent); }
+}
