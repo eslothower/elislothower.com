@@ -4,7 +4,8 @@ deployment:
     - |-
       /bin/bash -e -o pipefail -c '
         export PATH="/usr/local/cpanel/3rdparty/bin:$PATH"
-        git archive --format=tar HEAD -- assets projects favicon.ico index.html ./*.css ./*.js |
+        shopt -s nullglob
+        git archive --format=tar HEAD -- assets projects index.html ./*.css ./*.js ./*.ico |
           /bin/tar --extract --file=- --directory="$HOME/public_html" \
             --exclude=.DS_Store --no-overwrite-dir
       '
