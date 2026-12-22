@@ -1,5 +1,5 @@
 const versions = [
-  { name: 'Wildflower', color: '#1433f5', render: wildflower },
+  { name: 'Tenfold', color: '#1433f5', render: tenfold },
   { name: 'Orbit', color: '#141416', render: orbit },
 ];
 const chooser = document.querySelector('#choices');
@@ -22,8 +22,8 @@ function switchPage() {
   document.title = 'Eli Slothower — ' + version.name;
   portfolio.className = version.name.toLowerCase();
   portfolio.replaceChildren();
-  version.render(controller.signal);
   window.scrollTo(0, 0);
+  version.render(controller.signal);
   portfolio.focus({ preventScroll: true });
   picker.innerHTML = `<span>${current + 1} / ${versions.length}</span>${version.name}`;
   chooser.innerHTML = versions.map((v, i) =>

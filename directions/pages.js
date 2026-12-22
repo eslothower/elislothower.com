@@ -15,8 +15,7 @@ const team = 'Pretty much everyone at Coteach is as excited about AI as I am. We
 const questions = [
   'Do we really need to migrate all of this data?',
   'Well, what would a teacher lose if we didn’t?',
-  'How much freedom do we give someone before we’ve just given them more work?',
-  'Does this feature <em>really</em> require three stacked tab bars?'
+  'How much freedom do we give someone before we’ve just given them more work?'
 ];
 const systems = 'I spend an awful lot of time thinking about how a change in one little corner of the product is going to affect everything else. And once we ship it, I get to find out what I missed.';
 const judgment = 'I think a surprisingly large part of my job nowadays comes down to something deeply human.';
@@ -34,41 +33,6 @@ function bindJumps() {
       behavior: reducedMotion.matches ? 'instant' : 'smooth'
     });
   });
-}
-
-function wildflower() {
-  portfolio.innerHTML = `
-    <section class="hello">
-      <div>
-        <h1>Hi, I’m Eli<span>.</span></h1>
-        <p>${work}</p>
-        <p>${background}</p>
-        ${contacts}
-      </div>
-      <img class="bloom" src="art/flower.webp" alt="" width="1122" height="1402">
-      <button class="down" data-to="1">Some thoughts on AI</button>
-    </section>
-    <section class="admission">
-      <h2>Personally, ${byHand}</h2>
-      <div><p>${confession}</p><p>${change}</p><p>${team}</p></div>
-    </section>
-    <section class="wonder">
-      <p>${systems}</p>
-      ${questions.map(q => `<p>${q}</p>`).join('')}
-    </section>
-    <section class="ink">
-      <p>${judgment}</p>
-      <h2>Taste.</h2>
-      <p>${prototypes}</p>
-    </section>
-    <section class="speculation">
-      <p>${rethink}</p>
-      <h2>${ideas.replace('idea ', '<em>idea</em> ')}</h2>
-      <p>${teacher}</p>
-      <p>${ending}</p>
-    </section>
-    <footer>${contacts}${topLink}</footer>`;
-  bindJumps();
 }
 
 function orbit(signal) {
