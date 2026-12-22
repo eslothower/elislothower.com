@@ -63,7 +63,7 @@
 }
 .possibilities h2, .idea h2, .future h2 { font: 480 clamp(50px, 6.15vw, 112px)/1.035 DM,sans-serif; letter-spacing: -.066em; }
 .tenfold h2 em { font-style: normal; }
-.intro p em, .idea h2 em { font: italic 1.17em/.9 Display,serif; letter-spacing: -.03em; }
+.idea h2 em { font: italic 1.17em/.9 Display,serif; letter-spacing: -.03em; }
 .possibilities p, .idea p { max-width: 26em; justify-self: end; font-size: 1.13em; }
 .taste { min-height: 100svh; background: #153bfa; color: #faf9f4; display: grid; align-content: center; gap: 4svh; padding: 14svh var(--pad); }
 .tenfold[data-theme="dark"] .taste { background: #172568; }

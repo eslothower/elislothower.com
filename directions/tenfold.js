@@ -15,18 +15,18 @@ function tenfold(signal) {
       <div class="story">
         <section class="intro">
           <h1>Hi, I’m Eli<span>.</span></h1>
-          <p>I’m a software engineer at ${coteach}, and I don’t write a single line of code <em>by hand</em> anymore.</p>
+          <p>I’m a software engineer at ${coteach}. I help decide what we build and design the systems behind it.</p>
           <p>I studied computer science at Carnegie Mellon and worked on national security at Lockheed Martin Space.</p>
           ${contacts}
           <button class="down" data-to="1">Some thoughts on AI</button>
         </section>
         <section class="shift">
-          <p>${confession}</p>
+          <p>These days, AI writes all of my code. ${confession}</p>
           <h2>What’s interesting, though, is that I think I’m a significantly <em>better</em> software engineer today than I’ve ever been.</h2>
-          <p>${team}</p>
+          <p>Pretty much everyone at Coteach works this way. We’re shipping software at a pace I’ve never seen before, and honestly, I think the software itself is better, too.</p>
         </section>
         <section class="decisions">
-          <p>${systems}</p>
+          <p>A big part of that job is understanding how a change in one part of the product affects everything else. Take something as simple as a “Share” button.</p>
           <h2>${questions[0]}</h2>
           <p>${questions[1]}</p>
           <h2>${questions[2]}</h2>
