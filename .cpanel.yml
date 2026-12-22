@@ -1,0 +1,10 @@
+---
+deployment:
+  tasks:
+    - |-
+      /bin/bash -e -o pipefail -c '
+        export PATH="/usr/local/cpanel/3rdparty/bin:$PATH"
+        git archive --format=tar HEAD -- assets projects favicon.ico index.html ./*.css ./*.js |
+          /bin/tar --extract --file=- --directory="$HOME/public_html" \
+            --exclude=.DS_Store --no-overwrite-dir
+      '
