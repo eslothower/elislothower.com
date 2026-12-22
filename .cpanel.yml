@@ -5,7 +5,12 @@ deployment:
       /bin/bash -e -o pipefail -c '
         export PATH="/usr/local/cpanel/3rdparty/bin:$PATH"
         shopt -s nullglob
-        git archive --format=tar HEAD -- assets projects index.html ./*.css ./*.js ./*.ico |
+        revision=$(git rev-parse HEAD)
+        git archive --format=tar "$revision" -- assets projects index.html ./*.css ./*.js ./*.ico |
           /bin/tar --extract --file=- --directory="$HOME/public_html" \
             --exclude=.DS_Store --no-overwrite-dir
+        marker=$(git rev-parse --git-path cpanel-deployed-commit)
+        pending=$(mktemp "$marker.XXXXXX")
+        printf "%s\n" "$revision" > "$pending"
+        mv -f -- "$pending" "$marker"
       '
