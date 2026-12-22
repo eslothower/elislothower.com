@@ -25,15 +25,32 @@ function tenfold(signal) {
           <h2>What’s interesting, though, is that I think I’m a significantly <em>better</em> software engineer today than I’ve ever been.</h2>
           <p>Pretty much everyone at Coteach works this way. We’re shipping software at a pace I’ve never seen before, and honestly, I think the software itself is better, too.</p>
         </section>
-        <section class="decisions">
-          <p>A big part of that job is understanding how a change in one part of the product affects everything else. Take something as simple as a “Share” button.</p>
-          <h2>${questions[0]}</h2>
-          <p>${questions[1]}</p>
-          <h2>${questions[2]}</h2>
-          <p>And does this feature <em>really</em> require three stacked tab bars?</p>
+        <section class="context">
+          <p>I spend an absurd amount of time thinking about what context to give my agents.</p>
+          <h2>Ironically, half the time <em>I’m the one who needs more context.</em></h2>
+          <p>I spend a lot more time talking to users nowadays. Two teachers can ask for the exact same “Share” button. One wants to plan a lesson with a colleague. The other would be horrified to open tomorrow’s lesson and find someone else’s edits in it.</p>
+          <p>That conversation changes how I’d store a lesson in the database.</p>
+          <p>I’m also trying to get a sense of where public opinion and politics are headed. What data will people trust an AI with a year from now? What will we be allowed to do with it?</p>
         </section>
       </div>
     </div>
+    <section class="engineering" aria-labelledby="engineering-title">
+      <h2 id="engineering-title">I’m still an engineer, <em>after all.</em></h2>
+      <dl>
+        <div>
+          <dt>Infrastructure</dt>
+          <dd>What does Cloudflare offer today that I would’ve built myself a year ago? And given how quickly models are improving, how do I design a system that lets us switch providers without rewriting half the product?</dd>
+        </div>
+        <div>
+          <dt>Tools for me and my agents</dt>
+          <dd>I want a live preview so I can tell whether I like a change. I want my agent to have a browser so it can catch the clipped div before I see it. Does the latest model still need an elaborate feedback loop to do that?</dd>
+        </div>
+        <div>
+          <dt>Best practices</dt>
+          <dd>I keep rethinking what a good code review looks like when we’re shipping this quickly. I’m happy to have an agent check a migration. I still want to talk through whether we need to migrate that data in the first place.</dd>
+        </div>
+      </dl>
+    </section>
     ${draftGallery()}
     <section class="taste">
       <p>The funny thing is, Wildflower was my favorite. I wanted to keep the way the page changed as I scrolled through it. The flower itself was the first thing I wanted to get rid of.</p>

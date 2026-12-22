@@ -52,11 +52,21 @@
 .intro p a { text-decoration: none; }
 .intro p a:hover { text-decoration: underline; }
 .tenfold .down { position: absolute; bottom: 6svh; gap: .68em; }
-.shift p, .decisions p { max-width: 23em; }
-.shift h2, .decisions h2 { max-width: 14em; }
-.decisions h2 { color: var(--blue); }
-.decisions p:nth-child(3) { margin: -.85em 0 1em 2em; }
-.decisions p:last-child { align-self: end; max-width: 17em; }
+.shift p, .context p { max-width: 23em; }
+.shift h2, .context h2 { max-width: 14em; }
+.engineering {
+  padding: 12svh var(--pad);
+  background: color-mix(in srgb, var(--blue) 6%, var(--paper));
+}
+.engineering h2 { font-size: clamp(44px, 5.6vw, 104px); letter-spacing: -.063em; line-height: 1.04; }
+.engineering dl { margin: 7svh 0 0; }
+.engineering dl > div {
+  display: grid; grid-template-columns: 42% 1fr; align-items: baseline;
+  border-top: 1px solid color-mix(in srgb, var(--blue) 34%, transparent);
+  padding: 1.5em 0;
+}
+.engineering dt { max-width: 90%; text-wrap: balance; font-size: 1.48em; line-height: 1.1; letter-spacing: -.05em; color: var(--blue); }
+.engineering dd { margin: 0; max-width: 31em; }
 .tenfold .idea {
   min-height: 96svh; display: grid; gap: 10svh; align-content: center;
   padding: 15svh var(--pad);
@@ -95,7 +105,10 @@
     pointer-events: none;
   }
   .drawing canvas { width: min(72vw, 31svh); margin: 0; }
-  .decisions p:nth-child(3) { margin: -.35em 0 1em 1em; }
+  .engineering { padding-block: 9svh; }
+  .engineering h2 { font-size: 10vw; }
+  .engineering dl { margin-top: 5svh; }
+  .engineering dl > div { grid-template-columns: 1fr; gap: .75em; }
   .idea h2, .future h2 { font-size: 10.2vw; }
   .taste h2 { font-size: 40vw; }
   .taste { min-height: 100svh; }
