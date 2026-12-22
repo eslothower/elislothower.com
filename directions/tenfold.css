@@ -49,8 +49,10 @@
 .possibilities h2, .idea h2 { font: 480 clamp(50px, 6.15vw, 112px)/1.035 DM,sans-serif; letter-spacing: -.066em; }
 .possibilities h2 em, .idea h2 em { font: italic 1.13em/1 Display,serif; letter-spacing: -.03em; }
 .possibilities p, .idea p { max-width: 26em; justify-self: end; font-size: 1.13em; }
-.taste { min-height: 100svh; background: var(--blue); color: var(--paper); display: grid; place-items: center; }
-.taste h2 { font: italic 37vw/1 Display,serif; letter-spacing: -.055em; }
+.taste { min-height: 100svh; background: var(--blue); color: var(--paper); display: grid; align-content: center; gap: 4svh; padding: 14svh var(--pad); }
+.taste p { max-width: 24em; }
+.taste p:last-child { justify-self: end; }
+.taste h2 { font: italic min(36vw,48svh)/1 Display,serif; text-align: center; letter-spacing: -.055em; }
 .idea p:first-child { justify-self: start; }
 .idea p:last-child { width: 100%; margin-top: -8svh; }
 .tenfold footer {
@@ -76,7 +78,7 @@
   .decisions p:nth-child(3) { margin: -.35em 0 1em 1em; }
   .possibilities h2, .idea h2 { font-size: 10.2vw; }
   .taste h2 { font-size: 40vw; }
-  .taste { min-height: 76svh; }
+  .taste { min-height: 100svh; }
   .tenfold .idea { gap: 8svh; }
   .idea p:last-child { margin-top: -5svh; }
 }

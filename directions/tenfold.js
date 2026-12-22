@@ -26,18 +26,24 @@ function tenfold(signal) {
     </div>
     <section class="possibilities">
       <h2>AI could build <em>ten wildly different versions</em> of the same feature and, if I asked it to, spend days polishing all ten.</h2>
-      <p>Which one would I actually put in front of a teacher? I think a surprisingly large part of my job nowadays comes down to something deeply human.</p>
+      <p>For instance, I had AI design the next sentence on this very website ten different ways.</p>
     </section>
-    <section class="taste"><h2>Taste.</h2></section>
+    ${specimenGallery()}
+    <section class="taste">
+      <p>Something I didn’t anticipate when I went into computer science is how much of my job would come down to</p>
+      <h2>Taste.</h2>
+      <p>Which version do we put in front of a teacher? Does she even want the feature? AI is still pretty horrible at making those calls, in my experience.</p>
+    </section>
     <section class="idea">
       <p>${rethink}</p>
-      <h2>${ideas.replace('idea ', '<em>idea</em> ')}</h2>
+      <h2>It’s also worth pointing out that, for all the trouble I just went to giving you ten options, I only had <em>one idea.</em></h2>
       <p>${teacher}</p>
       <p>${ending}</p>
     </section>
     <footer>${contacts}${topLink}</footer>`;
   bindJumps();
   drawThreads(signal);
+  animateGallery(signal);
 }
 
 // Each of the ten strands follows the same four Bézier segments through three poses.
