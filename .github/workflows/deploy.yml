@@ -1,0 +1,45 @@
+name: Deploy website
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portfolio-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: production
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Package the current main commit
+        id: package
+        shell: bash
+        run: |
+          latest=$(git ls-remote origin refs/heads/main | cut -f1)
+          if [[ "$latest" != "$GITHUB_SHA" ]]; then
+            echo 'A newer main commit is available. Skipping this deployment.'
+            exit 0
+          fi
+          site="$RUNNER_TEMP/portfolio-site"
+          mkdir "$site"
+          bash .cpanel/deploy.sh --archive |
+            tar --extract --file=- --directory="$site" --exclude=.DS_Store
+          echo 'publish=true' >> "$GITHUB_OUTPUT"
+
+      - name: Upload over FTPS and verify the live site
+        if: steps.package.outputs.publish == 'true'
+        env:
+          CPANEL_FTPS_HOST: ${{ secrets.CPANEL_FTPS_HOST }}
+          CPANEL_FTPS_USER: ${{ secrets.CPANEL_FTPS_USER }}
+          CPANEL_FTPS_PASSWORD: ${{ secrets.CPANEL_FTPS_PASSWORD }}
+        run: python3 .github/scripts/deploy-ftps.py "$RUNNER_TEMP/portfolio-site"

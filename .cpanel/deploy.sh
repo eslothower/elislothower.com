@@ -4,6 +4,16 @@ set -euo pipefail
 export PATH="/usr/local/cpanel/3rdparty/bin:$PATH"
 cd -- "$(git rev-parse --show-toplevel)"
 
+archive_site() {
+  shopt -s nullglob
+  git archive --format=tar "$1" -- assets projects index.html ./*.css ./*.js ./*.ico
+}
+
+if [[ ${1:-} == --archive ]]; then
+  archive_site "$(git rev-parse HEAD)"
+  exit 0
+fi
+
 # Parse the deployment code before a pull can replace this script.
 {
   exec 9>"$(git rev-parse --git-path cpanel-deploy.lock)"
@@ -31,8 +41,7 @@ cd -- "$(git rev-parse --show-toplevel)"
     exit 0
   fi
 
-  shopt -s nullglob
-  git archive --format=tar "$revision" -- assets projects index.html ./*.css ./*.js ./*.ico |
+  archive_site "$revision" |
     /bin/tar --extract --file=- --directory="$HOME/public_html" \
       --exclude=.DS_Store --no-overwrite-dir
 
