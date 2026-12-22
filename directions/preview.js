@@ -1,9 +1,6 @@
 const versions = [
   { name: 'Wildflower', color: '#1433f5', render: wildflower },
   { name: 'Orbit', color: '#141416', render: orbit },
-  { name: 'Postcards', color: '#ecd6ac', render: postcards },
-  { name: 'Poster', color: '#ff4728', render: poster },
-  { name: 'Afterglow', color: 'linear-gradient(#397cbb,#ffbc91)', render: afterglow }
 ];
 const chooser = document.querySelector('#choices');
 const picker = document.querySelector('#picker');
@@ -50,7 +47,7 @@ document.addEventListener('keydown', event => {
     toggleMenu(false);
     picker.focus();
   }
-  if (!event.metaKey && !event.ctrlKey && !event.altKey && /^[1-5]$/.test(event.key)) {
+  if (!event.metaKey && !event.ctrlKey && !event.altKey && /^[1-9]$/.test(event.key) && Number(event.key) <= versions.length) {
     location.hash = versions[Number(event.key) - 1].name.toLowerCase();
   }
 });
