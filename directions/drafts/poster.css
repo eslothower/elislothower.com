@@ -1,0 +1,56 @@
+.poster { color: #10100e; background: #ff4728; --pad: 4.4vw; --pink: #ffc9dc; --gold: #ffe443; }
+.poster section {
+  min-height: 100svh; padding: 9vh var(--pad) 13vh;
+  display: flex; flex-direction: column; justify-content: center; gap: 8vh;
+  font-size: clamp(20px, 2.1vw, 40px); letter-spacing: -.05em; font-weight: 550; line-height: 1.16;
+}
+.poster h1, .poster h2 { font: 400 19.9vw/.94 Heavy, sans-serif; letter-spacing: -.079em; }
+.poster .cover { padding-top: 4vw; gap: 0; justify-content: space-between; }
+.poster h1 { white-space: nowrap; margin: 0 0 3vw -.048em; }
+.print-grid {
+  display: grid; grid-template-columns: 1fr 1.35fr 1.16fr; gap: 5vw;
+  border-top: 3px solid; align-items: start; padding-top: 3vw;
+}
+.print-grid > p { font-size: 1.46em; line-height: 1.03; letter-spacing: -.065em; }
+.print-grid > div:last-child { font-size: .9em; line-height: 1.24; }
+.poster .contacts { margin-top: 2em; font-size: clamp(16px,1.3vw,26px); letter-spacing: -.045em; }
+.poster .down { margin-top: 2.2em; font-size: 18px; font-weight: 600; letter-spacing: -.035em; }
+.sun {
+  width: min(94%, 25vh); position: relative; aspect-ratio: 1; display: grid; place-items: center; rotate: -12deg;
+}
+.sun:before {
+  content:''; position: absolute; inset: 0; background: #10100e;
+  clip-path: polygon(50% 0%,57% 15%,69% 4%,70% 20%,85% 15%,80% 30%,96% 31%,85% 43%,100% 50%,85% 57%,96% 69%,80% 70%,85% 85%,70% 80%,69% 96%,57% 85%,50% 100%,43% 85%,31% 96%,30% 80%,15% 85%,20% 70%,4% 69%,15% 57%,0 50%,15% 43%,4% 31%,20% 30%,15% 15%,30% 20%,31% 4%,43% 15%);
+  animation: sunshine 45s linear infinite;
+}
+@keyframes sunshine { to { transform: rotate(360deg); } }
+.face { width: 47%; height: 44%; display: flex; justify-content: center; gap: 15%; position: relative; margin-top: 6%; }
+.face i { height: 39%; width: 12%; background: var(--gold); border-radius: 100%; animation: blink 5s infinite; }
+@keyframes blink { 0%, 44%, 48%, 100% { scale: 1; } 46% { scale: 1 .02; } }
+.face b { position: absolute; bottom: 0; height: 45%; width: 82%; border-radius: 0 0 50% 50% / 0 0 100% 100%; background: var(--gold); }
+.face b:after { content:''; position: absolute; inset: -2% 10% 25%; border-radius: inherit; background: #10100e; }
+.poster .black { background: #10100e; color: #fff5e8; }
+.black h2 { font-size: 9.6vw; }
+.poster section:not(:first-child) > div { display: grid; grid-template-columns: 1fr 1fr; gap: 3vw; }
+.poster .black p:nth-child(2) { color: var(--gold); font-style: italic; }
+.poster .pink { background: var(--pink); gap: 0; }
+.pink p { max-width: 22em; margin-bottom: 3em; }
+.pink h2 { font: 600 5.2vw/.99 DM, sans-serif; letter-spacing: -.07em; border-top: 2px solid; padding-block: .35em; transition: padding .3s; }
+.pink h2:hover { padding-left: 3vw; }
+.poster .yellow { background: var(--gold); }
+.yellow h2, .last h2 { font-size: 30.6vw; margin-left: -.05em; }
+.poster .last > div { margin-top: 5vh; }
+.poster .back { margin: 2em 0 0 auto; font-size: 18px; }
+@media(max-width: 760px) {
+  .poster section { font-size: 20px; padding-block: 10vh 112px; }
+  .poster .cover { padding-top: 9svh; }
+  .poster h1 { margin-bottom: 6vw; }
+  .print-grid { grid-template-columns: 1fr 2.25fr; row-gap: 6vw; padding-top: 6vw; }
+  .print-grid > p { font-size: clamp(24px,6.3vw,37px); }
+  .print-grid > div:last-child { grid-column: 1/-1; font-size: 1.05em; max-width: 25em; }
+  .poster .contacts { margin-top: 1.6em; }
+  .poster section:not(:first-child) > div { grid-template-columns: 1fr; gap: 1em; }
+  .black h2 { font-size: 13.5vw; }
+  .pink h2 { font-size: 8vw; }
+  .poster .yellow, .poster .last { justify-content: center; }
+}

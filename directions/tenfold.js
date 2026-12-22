@@ -34,19 +34,15 @@ function tenfold(signal) {
         </section>
       </div>
     </div>
-    <section class="possibilities">
-      <h2>AI could build <em>ten wildly different versions</em> of the same feature and, if I asked it to, spend days polishing all ten.</h2>
-      <p>Actually, I had AI do exactly that with the next five words.</p>
-    </section>
-    ${specimenGallery()}
+    ${draftGallery()}
     <section class="taste">
-      <p>Something I didn’t anticipate when I went into computer science is how much of my job would come down to</p>
+      <p>The funny thing is, Wildflower was my favorite. I wanted to keep the way the page changed as I scrolled through it. The flower itself was the first thing I wanted to get rid of.</p>
       <h2>Taste.</h2>
-      <p>Sometimes that means picking the best of ten options. Sometimes it takes seeing all ten to realize I’ve asked AI to solve the wrong problem entirely. I still think it’s pretty horrible at catching that.</p>
+      <p>Figuring out what’s worth keeping, what’s bothering me, and, more importantly, <em>why</em> it’s bothering me is a surprisingly large part of my job these days. I still think AI is pretty horrible at it.</p>
     </section>
     <section class="idea">
       <p>${rethink}</p>
-      <h2>For all the trouble I just went to giving you ten options, I only had <em>one idea.</em></h2>
+      <h2>So what happens when AI develops <em>good taste?</em></h2>
       <p>${ideas}</p>
     </section>
     <section class="future">
@@ -57,7 +53,7 @@ function tenfold(signal) {
   bindJumps();
   const redraw = drawThreads(signal);
   setupTheme(signal, redraw);
-  animateGallery(signal);
+  setupReviews();
 }
 
 function setupTheme(signal, redraw) {

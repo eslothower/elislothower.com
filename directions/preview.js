@@ -43,6 +43,7 @@ document.addEventListener('click', event => {
   if (!event.target.closest('#picker')) toggleMenu(false);
 });
 document.addEventListener('keydown', event => {
+  if (portfolio.querySelector('dialog[open]')) return;
   if (event.key === 'Escape' && !chooser.hidden) {
     toggleMenu(false);
     picker.focus();
