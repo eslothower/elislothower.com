@@ -45,6 +45,13 @@ a:focus-visible, button:focus-visible { outline: 2px dashed currentColor; outlin
 #choices a { display: flex; align-items: center; padding: 10px 12px; gap: 12px; border-radius: 12px; text-decoration: none; }
 #choices a:before { content: ''; width: 20px; height: 20px; background: var(--sample); border-radius: 50%; }
 #choices a[aria-current]:after { content: '✓'; margin-left: auto; }
+:is(.orbit, [data-theme="dark"]) + #preview {
+  color: #f5f5f5; background: #26272b;
+  box-shadow: 0 2px 20px #0002, 0 0 0 1px #ffffff24;
+}
+:is(.orbit, [data-theme="dark"]) + #preview #choices { background: #26272b; color: inherit; }
+:is(.orbit, [data-theme="dark"]) + #preview #picker span { color: #bcbec5; }
+:is(.orbit, [data-theme="dark"]) + #preview :is(button, a):hover { background: #ffffff12; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }

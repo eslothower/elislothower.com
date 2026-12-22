@@ -40,7 +40,7 @@
   .prints:not([inert]) button:hover .print { transform: translateY(-5px); }
 }
 .replay {
-  position: absolute; z-index: 2; bottom: 5svh; left: 5vw; color: var(--paper);
+  position: absolute; z-index: 2; bottom: 5svh; left: 5vw; color: #fff;
   mix-blend-mode: difference; opacity: var(--zoom); text-decoration: underline; text-underline-offset: .2em;
 }
 .prints button:nth-child(1) { --stock: #ff522c; --pigment: #141310; }
@@ -58,7 +58,7 @@
 .prints button:nth-child(6) span span { font: italic 13cqmin/1.1 Lora,serif; text-align: right; }
 .prints button:nth-child(7) { --stock: #d5befd; --pigment: #3e1759; }
 .prints button:nth-child(7) span span { font: 20.5cqmin/.84 Bricolage,sans-serif; letter-spacing: -.08em; }
-.prints button:nth-child(8) { --stock: var(--blue); --pigment: var(--paper); }
+.prints button:nth-child(8) { --stock: #153bfa; --pigment: #faf9f4; }
 .prints button:nth-child(8) span span { font: 16cqmin/.99 Display,serif; letter-spacing: -.035em; }
 .prints button:nth-child(9) { --stock: #fff0d1; --pigment: #d22710; }
 .prints button:nth-child(9) span span { font: 13.5cqmin/1 Serif,serif; }

@@ -1,5 +1,15 @@
 function tenfold(signal) {
   portfolio.innerHTML = `
+    <button class="theme-toggle" type="button" aria-label="Dark mode">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+        <path class="moon" d="M20.8 14.4A9.2 9.2 0 0 1 9.6 3.2a9.1 9.1 0 1 0 11.2 11.2Z"/>
+        <g class="sun">
+          <circle cx="12" cy="12" r="4.4"/>
+          <path d="M12 1.8v2.4M12 19.8v2.4M1.8 12h2.4M19.8 12h2.4M4.8 4.8l1.7 1.7M17.5 17.5l1.7 1.7M4.8 19.2l1.7-1.7M17.5 6.5l1.7-1.7"/>
+        </g>
+      </svg>
+    </button>
     <div class="thread">
       <div class="drawing"><canvas aria-hidden="true"></canvas></div>
       <div class="story">
@@ -45,8 +55,40 @@ function tenfold(signal) {
     </section>
     <footer>${contacts}${topLink}</footer>`;
   bindJumps();
-  drawThreads(signal);
+  const redraw = drawThreads(signal);
+  setupTheme(signal, redraw);
   animateGallery(signal);
+}
+
+function setupTheme(signal, redraw) {
+  const control = portfolio.querySelector('.theme-toggle');
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  const key = 'tenfold-theme';
+  let preference;
+  try {
+    preference = localStorage.getItem(key);
+  } catch {
+    // A blocked storage policy still allows a session-only toggle.
+  }
+  function apply() {
+    const dark = preference ? preference === 'dark' : system.matches;
+    portfolio.dataset.theme = dark ? 'dark' : 'light';
+    control.setAttribute('aria-pressed', String(dark));
+    control.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+    redraw();
+  }
+  control.onclick = () => {
+    preference = portfolio.dataset.theme === 'dark' ? 'light' : 'dark';
+    apply();
+    try {
+      localStorage.setItem(key, preference);
+    } catch {
+      // The choice is already applied to the page.
+    }
+  };
+  system.addEventListener('change', apply, {signal});
+  signal.addEventListener('abort', () => delete portfolio.dataset.theme);
+  apply();
 }
 
 // Each of the ten strands follows the same four Bézier segments through three poses.
@@ -95,7 +137,7 @@ function drawThreads(signal) {
     const t = Math.max(0, Math.min(1, (y-centers[stage])/(centers[stage+1]-centers[stage])));
     const mix = reducedMotion.matches ? Math.round(t) : t*t*(3-2*t);
     ctx.clearRect(0,0,500,500);
-    ctx.strokeStyle = ctx.fillStyle = '#183eff';
+    ctx.strokeStyle = ctx.fillStyle = getComputedStyle(canvas).color;
     ctx.lineCap = 'round';
     const fan = stage === 1 ? mix : 0;
     ctx.lineWidth = 3.1 - fan;
@@ -144,4 +186,5 @@ function drawThreads(signal) {
     resize.disconnect();
   });
   measure();
+  return draw;
 }

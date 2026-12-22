@@ -1,14 +1,29 @@
 .tenfold {
+  position: relative;
   --paper: #faf9f4;
+  --ink: #171714;
   --blue: #153bfa;
   --pad: max(8.2vw, (100vw - 1490px)/2);
   background: var(--paper);
-  color: #171714;
+  color: var(--ink);
   font-size: clamp(19px, 1.52vw, 29px);
   letter-spacing: -.031em;
   line-height: 1.43;
 }
-.tenfold ::selection { color: white; background: var(--blue); }
+.tenfold[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #121315;
+  --ink: #f3f2ed;
+  --blue: #849fff;
+}
+.tenfold ::selection { color: var(--paper); background: var(--blue); }
+.theme-toggle {
+  position: absolute; z-index: 2; top: clamp(10px, 4svh, 52px); right: calc(var(--pad) - 11px);
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+}
+.theme-toggle svg { width: 22px; height: 22px; }
+.theme-toggle:hover { color: var(--blue); }
+.theme-toggle[aria-pressed="false"] .sun, .theme-toggle[aria-pressed="true"] .moon { display: none; }
 .tenfold .contacts, .tenfold .back, .tenfold .down {
   font-size: clamp(16px, 1.18vw, 22px); font-weight: 535; letter-spacing: -.025em;
 }
@@ -20,7 +35,7 @@
   margin: 0 var(--pad);
 }
 .drawing { grid-area: 1/2; position: sticky; top: 0; height: 100svh; display: grid; place-items: center; }
-.drawing canvas { display: block; width: min(100%, 80svh); margin-left: 8%; aspect-ratio: 1; height: auto; }
+.drawing canvas { display: block; color: var(--blue); width: min(100%, 80svh); margin-left: 8%; aspect-ratio: 1; height: auto; }
 .story { grid-area: 1/1; }
 .story section {
   min-height: 100svh; display: flex; flex-direction: column;
@@ -50,7 +65,9 @@
 .tenfold h2 em { font-style: normal; }
 .intro p em, .idea h2 em { font: italic 1.17em/.9 Display,serif; letter-spacing: -.03em; }
 .possibilities p, .idea p { max-width: 26em; justify-self: end; font-size: 1.13em; }
-.taste { min-height: 100svh; background: var(--blue); color: var(--paper); display: grid; align-content: center; gap: 4svh; padding: 14svh var(--pad); }
+.taste { min-height: 100svh; background: #153bfa; color: #faf9f4; display: grid; align-content: center; gap: 4svh; padding: 14svh var(--pad); }
+.tenfold[data-theme="dark"] .taste { background: #172568; }
+.taste ::selection { color: #153bfa; background: #faf9f4; }
 .taste p { max-width: 24em; }
 .taste p:last-child { justify-self: end; }
 .taste h2 { font: italic min(36vw,48svh)/1 Display,serif; text-align: center; letter-spacing: -.055em; }
@@ -60,7 +77,7 @@
 .future h2 { color: var(--blue); margin-top: .65em; }
 .tenfold footer {
   display: flex; flex-wrap: wrap; gap: 1.5em; justify-content: space-between;
-  margin: 0 var(--pad); border-top: 1px solid #2224; padding: 1.6em 0 110px;
+  margin: 0 var(--pad); border-top: 1px solid color-mix(in srgb, currentColor 24%, transparent); padding: 1.6em 0 110px;
 }
 @media (max-width: 760px) {
   .tenfold { --pad: 7vw; font-size: 18px; }
