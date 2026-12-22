@@ -16,14 +16,9 @@ a { color: inherit; text-underline-offset: .15em; text-decoration-thickness: .05
 button { color: inherit; font: inherit; background: none; padding: 0; border: 0; cursor: pointer; }
 a:focus-visible, button:focus-visible { outline: 2px dashed currentColor; outline-offset: 4px; }
 .contacts { display: flex; gap: 1.5em; align-items: center; }
-.contacts a { display: inline-flex; text-decoration: none; gap: .4em; align-items: center; }
-.contacts a:after {
-  content: ''; width: .64em; height: .64em;
-  background: linear-gradient(-45deg, transparent 44%, currentColor 45% 55%, transparent 56%);
-  border-top: .09em solid; border-right: .09em solid;
-  transition: transform .2s;
-}
-.contacts a:hover:after { transform: translate(2px, -2px); }
+.contacts a { display: inline-flex; align-items: center; gap: .38em; text-decoration: none; }
+.contacts svg { width: .8em; height: .8em; color: var(--accent); transition: transform .18s; }
+.contacts a:is(:hover, :focus-visible) svg { transform: translate(2px, -2px); }
 .contacts a:hover { text-decoration: underline; }
 .down { display: flex; align-items: center; gap: 14px; }
 .down:before { content: '↓'; font: 400 1.4em DM, sans-serif; transition: translate .25s; }

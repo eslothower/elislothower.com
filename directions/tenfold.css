@@ -12,7 +12,7 @@
 .tenfold .contacts, .tenfold .back, .tenfold .down {
   font-size: clamp(16px, 1.18vw, 22px); font-weight: 535; letter-spacing: -.025em;
 }
-.tenfold .contacts { gap: 1.7em; }
+.tenfold .contacts { --accent: var(--blue); gap: 1.7em; }
 .tenfold .contacts a:hover, .tenfold .back:hover, .tenfold .down,
 .tenfold h1 span, .tenfold h2 em, .intro p a { color: var(--blue); }
 .tenfold .thread {
@@ -29,16 +29,16 @@
 }
 .tenfold h1 { font: 510 8.8vw/1 DM,sans-serif; letter-spacing: -.074em; margin-left: -.054em; }
 .intro p:first-of-type, .tenfold h2 {
-  font: 400 clamp(42px, 3.65vw, 78px)/1.06 Display,serif;
-  letter-spacing: -.026em; text-wrap: pretty;
+  font: 450 clamp(29px, 2.87vw, 54px)/1.13 DM,sans-serif;
+  letter-spacing: -.052em; text-wrap: pretty;
 }
-.intro p:first-of-type { max-width: 11.6em; }
+.intro p:first-of-type { max-width: 14em; }
 .intro p + p { max-width: 25em; }
 .intro p a { text-decoration: none; }
 .intro p a:hover { text-decoration: underline; }
 .tenfold .down { position: absolute; bottom: 6svh; gap: .68em; }
 .shift p, .decisions p { max-width: 23em; }
-.shift h2, .decisions h2 { max-width: 11em; }
+.shift h2, .decisions h2 { max-width: 14em; }
 .decisions h2 { color: var(--blue); }
 .decisions p:nth-child(3) { margin: -.85em 0 1em 2em; }
 .decisions p:last-child { align-self: end; max-width: 17em; }
@@ -46,15 +46,18 @@
   min-height: 96svh; display: grid; gap: 10svh; align-content: center;
   padding: 15svh var(--pad);
 }
-.possibilities h2, .idea h2 { font: 480 clamp(50px, 6.15vw, 112px)/1.035 DM,sans-serif; letter-spacing: -.066em; }
-.possibilities h2 em, .idea h2 em { font: italic 1.13em/1 Display,serif; letter-spacing: -.03em; }
+.possibilities h2, .idea h2, .future h2 { font: 480 clamp(50px, 6.15vw, 112px)/1.035 DM,sans-serif; letter-spacing: -.066em; }
+.tenfold h2 em { font-style: normal; }
+.intro p em, .idea h2 em { font: italic 1.17em/.9 Display,serif; letter-spacing: -.03em; }
 .possibilities p, .idea p { max-width: 26em; justify-self: end; font-size: 1.13em; }
 .taste { min-height: 100svh; background: var(--blue); color: var(--paper); display: grid; align-content: center; gap: 4svh; padding: 14svh var(--pad); }
 .taste p { max-width: 24em; }
 .taste p:last-child { justify-self: end; }
 .taste h2 { font: italic min(36vw,48svh)/1 Display,serif; text-align: center; letter-spacing: -.055em; }
 .idea p:first-child { justify-self: start; }
-.idea p:last-child { width: 100%; margin-top: -8svh; }
+.future { padding: 12svh var(--pad) 18svh; }
+.future p { font-size: 1.25em; max-width: 26em; }
+.future h2 { color: var(--blue); margin-top: .65em; }
 .tenfold footer {
   display: flex; flex-wrap: wrap; gap: 1.5em; justify-content: space-between;
   margin: 0 var(--pad); border-top: 1px solid #2224; padding: 1.6em 0 110px;
@@ -65,7 +68,7 @@
   .story section { min-height: 100svh; gap: 1.25em; padding: 33svh 0 13svh; }
   .story .intro { padding: 9svh 0 calc(32svh + 112px); }
   .tenfold h1 { font-size: min(17.6vw,105px); }
-  .intro p:first-of-type, .tenfold h2 { font-size: clamp(32px,8.3vw,45px); }
+  .intro p:first-of-type, .tenfold h2 { font-size: clamp(24px,6.6vw,38px); }
   .tenfold .contacts { gap: 1.25em; }
   .tenfold .down { bottom: 77px; }
   .drawing {
@@ -76,9 +79,8 @@
   }
   .drawing canvas { width: min(72vw, 31svh); margin: 0; }
   .decisions p:nth-child(3) { margin: -.35em 0 1em 1em; }
-  .possibilities h2, .idea h2 { font-size: 10.2vw; }
+  .possibilities h2, .idea h2, .future h2 { font-size: 10.2vw; }
   .taste h2 { font-size: 40vw; }
   .taste { min-height: 100svh; }
   .tenfold .idea { gap: 8svh; }
-  .idea p:last-child { margin-top: -5svh; }
 }

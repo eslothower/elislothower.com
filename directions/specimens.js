@@ -1,18 +1,18 @@
 const treatments = [
-  ['Black on poppy', 'Give<br>teachers<br>their<br>Sundays<br>back.'],
-  ['Ivory on forest green', 'Give teachers<br>their<br><em>Sundays</em><br>back.'],
-  ['Ink on butter yellow', 'Give teachers<br>their Sundays<br>back.'],
-  ['Blue on ice', 'Give teachers<br>their Sundays<br>back.'],
-  ['Burgundy on blush', 'Give<br>teachers<br>their Sundays<br>back.'],
-  ['Mint on black', 'Give teachers<br>their<br>Sundays<br>back.'],
-  ['Plum on lilac', 'Give<br>teachers<br>their<br>Sundays<br>back.'],
-  ['Ivory on cobalt', 'Give teachers<br>their <em>Sundays</em><br>back.'],
-  ['Scarlet on cream', 'Give teachers<br>their Sundays<br>back.'],
-  ['Yellow on navy', 'Give teachers<br>their Sundays<br>back.']
+  ['Black on poppy', 'What<br>should<br>we build<br>next?'],
+  ['Ivory on forest green', 'What should<br>we build<br><em>next?</em>'],
+  ['Ink on butter yellow', 'What should<br>we build<br>next?'],
+  ['Blue on ice', 'What should<br>we build next?'],
+  ['Burgundy on blush', 'What<br>should we<br>build next?'],
+  ['Mint on black', 'What should<br>we build<br>next?'],
+  ['Plum on lilac', 'What<br>should<br>we build<br>next?'],
+  ['Ivory on cobalt', 'What should<br>we build<br><em>next?</em>'],
+  ['Scarlet on cream', 'What should<br>we build next?'],
+  ['Yellow on navy', 'What should<br>we build<br>next?']
 ];
 
 function specimenGallery() {
-  return `<section class="gallery" aria-label="Ten ways to say Give teachers their Sundays back">
+  return `<section class="gallery" aria-label="Ten ways to ask what should we build next?">
     <div class="stage">
       <header>
         <h2>Which one would you pick?</h2>

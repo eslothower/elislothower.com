@@ -1,9 +1,13 @@
 const portfolio = document.querySelector('#portfolio');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const outbound = `<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+  stroke-linecap="round" stroke-linejoin="round" stroke-width="1.55">
+  <path d="M2.75 13.25 13 3M5 3h8v8"/>
+</svg>`;
 const contacts = `<nav class="contacts" aria-label="Get in touch">
-  <a href="mailto:elislothower@gmail.com">Email</a>
-  <a href="https://www.linkedin.com/in/eli-slothower/">LinkedIn</a>
-  <a href="../assets/files/Eli_Slothower_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+  <a href="mailto:elislothower@gmail.com">Email${outbound}</a>
+  <a href="https://www.linkedin.com/in/eli-slothower/">LinkedIn${outbound}</a>
+  <a href="../assets/files/Eli_Slothower_Resume.pdf" target="_blank" rel="noopener">Résumé${outbound}</a>
 </nav>`;
 const coteach = '<a href="https://www.coteach.ai/">Coteach</a>';
 const work = `I’m a software engineer at ${coteach}, where we build tools for teachers.`;
@@ -11,19 +15,19 @@ const background = 'I used to work on national security at Lockheed Martin Space
 const byHand = 'I don’t write a single line of code by hand anymore.';
 const confession = 'In fact, I’ve lost a good amount of the programming ability I once had, which is a little sad considering how much time I spent acquiring it.';
 const change = 'What’s interesting, though, is that I think I’m a significantly better software engineer today than I’ve ever been.';
-const team = 'Pretty much everyone at Coteach is as excited about AI as I am. We ship an absurd amount of software now, and honestly, I think the software itself is better, too.';
+const team = 'We use AI to write just about everything at Coteach. We’re shipping software at a pace I’ve never seen before, and honestly, I think the software itself is better, too.';
 const questions = [
-  'Do we really need to migrate all of this data?',
-  'Well, what would a teacher lose if we didn’t?',
+  'If a teacher edits a lesson they’ve already shared, who sees the changes?',
+  'It matters quite a bit whether we’re sharing a link or making a copy. That distinction has to make as much sense to the person clicking “Share” as it does in the database.',
   'How much freedom do we give someone before we’ve just given them more work?'
 ];
-const systems = 'I spend an awful lot of time thinking about how a change in one little corner of the product is going to affect everything else. And once we ship it, I get to find out what I missed.';
+const systems = 'I spend most of my time thinking about systems and architecture nowadays. A lot of that starts with fairly innocuous questions.';
 const judgment = 'I think a surprisingly large part of my job nowadays comes down to something deeply human.';
-const prototypes = 'AI could build ten wildly different versions of the same feature and, if I asked it to, spend days polishing all ten. What I think it’s still pretty horrible at is figuring out which one, if any, we should actually put in front of a teacher.';
-const rethink = 'Of course, it’s entirely possible that six months from now I’ll look back at that statement and find it incredibly naive. I’ve made the mistake of underestimating AI enough times already.';
-const ideas = 'What I keep coming back to, though, is where the idea came from in the first place.';
-const teacher = 'Say a teacher spends her Sunday afternoon adapting a lesson for Monday. I have a million ideas about how we could make that go faster. I’m much more curious what she’d have done differently with the lesson if she’d had all the time in the world.';
-const ending = 'I’d love to build whatever would’ve let her do <em>that</em>. And, ideally, give her Sunday back.';
+const prototypes = 'AI can build ten wildly different versions of a feature. I still think it’s pretty horrible at knowing which one, if any, we ought to ship.';
+const rethink = 'Of course, six months from now I may find that last bit incredibly naive. I’d be foolish to base my entire career on a running list of things AI happens to be bad at this week.';
+const ideas = 'Personally, I think my ability to come up with ideas worth pursuing is going to earn my keep for quite a bit longer.';
+const future = 'I keep wondering how many perfectly good ideas I’ve dismissed over the years because, almost subconsciously, I’d done the math on how long they’d take to build.';
+const ending = 'I’d like to do that math again.';
 const topLink = '<button class="back" data-to="0">Back to the top ↑</button>';
 
 function bindJumps() {
@@ -41,7 +45,7 @@ function orbit(signal) {
     ['AI', `<h2>${byHand}</h2><p>${confession}</p><p>${change}</p><p>${team}</p>`],
     ['Systems', `<h2>So what do I do all day?</h2><p>${systems}</p><p>${questions[0]} ${questions[1]}</p><p>${questions[2]}</p>`],
     ['Taste', `<p>${judgment}</p><h2>Taste.</h2><p>${prototypes}</p><p>${rethink}</p>`],
-    ['Ideas', `<h2>Ideas.</h2><p>${ideas}</p><p>${teacher}</p><p>${ending}</p>${contacts}${topLink}`]
+    ['Ideas', `<h2>Ideas.</h2><p>${ideas}</p><p>${future}</p><p>${ending}</p>${contacts}${topLink}`]
   ];
   portfolio.innerHTML = `
     <canvas aria-hidden="true"></canvas>

@@ -28,7 +28,7 @@
 .orbit h2 { font-size: 5.4vw; }
 .orbit p { color: #d1d1d3; }
 .orbit p + p, .orbit p + h2 { margin-top: 1em; }
-.orbit .contacts { margin-top: 3em; }
+.orbit .contacts { --accent: var(--acid); margin-top: 3em; }
 .orbit .down { position: absolute; bottom: 9svh; }
 .orbit .back { margin-top: 3em; }
 @media(max-width: 800px) {

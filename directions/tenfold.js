@@ -6,7 +6,7 @@ function tenfold(signal) {
         <section class="intro">
           <h1>Hi, I’m Eli<span>.</span></h1>
           <p>I’m a software engineer at ${coteach}, and I don’t write a single line of code <em>by hand</em> anymore.</p>
-          <p>These days I build software for teachers. Previously, I worked on national security at Lockheed Martin Space and studied computer science at Carnegie Mellon.</p>
+          <p>I studied computer science at Carnegie Mellon and worked on national security at Lockheed Martin Space.</p>
           ${contacts}
           <button class="down" data-to="1">Some thoughts on AI</button>
         </section>
@@ -20,25 +20,28 @@ function tenfold(signal) {
           <h2>${questions[0]}</h2>
           <p>${questions[1]}</p>
           <h2>${questions[2]}</h2>
-          <p>Also, does this feature <em>really</em> require three stacked tab bars?</p>
+          <p>And does this feature <em>really</em> require three stacked tab bars?</p>
         </section>
       </div>
     </div>
     <section class="possibilities">
       <h2>AI could build <em>ten wildly different versions</em> of the same feature and, if I asked it to, spend days polishing all ten.</h2>
-      <p>For instance, I had AI design the next sentence on this very website ten different ways.</p>
+      <p>Actually, I had AI do exactly that with the next five words.</p>
     </section>
     ${specimenGallery()}
     <section class="taste">
       <p>Something I didn’t anticipate when I went into computer science is how much of my job would come down to</p>
       <h2>Taste.</h2>
-      <p>Which version do we put in front of a teacher? Does she even want the feature? AI is still pretty horrible at making those calls, in my experience.</p>
+      <p>Sometimes that means picking the best of ten options. Sometimes it takes seeing all ten to realize I’ve asked AI to solve the wrong problem entirely. I still think it’s pretty horrible at catching that.</p>
     </section>
     <section class="idea">
       <p>${rethink}</p>
-      <h2>It’s also worth pointing out that, for all the trouble I just went to giving you ten options, I only had <em>one idea.</em></h2>
-      <p>${teacher}</p>
-      <p>${ending}</p>
+      <h2>For all the trouble I just went to giving you ten options, I only had <em>one idea.</em></h2>
+      <p>${ideas}</p>
+    </section>
+    <section class="future">
+      <p>${future}</p>
+      <h2>${ending}</h2>
     </section>
     <footer>${contacts}${topLink}</footer>`;
   bindJumps();
