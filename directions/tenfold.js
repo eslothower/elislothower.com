@@ -11,7 +11,12 @@ function tenfold(signal) {
       </svg>
     </button>
     <div class="thread">
-      <div class="drawing"><canvas aria-hidden="true"></canvas></div>
+      <div class="drawing" aria-hidden="true">
+        <div class="diagram">
+          <canvas></canvas>
+          <div class="branches"><span>Share</span><span>Edit together</span><span>Send a copy</span></div>
+        </div>
+      </div>
       <div class="story">
         <section class="intro">
           <h1>Hi, I’m Eli<span>.</span></h1>
@@ -26,11 +31,10 @@ function tenfold(signal) {
           <p>Pretty much everyone at Coteach works this way. We’re shipping software at a pace I’ve never seen before, and honestly, I think the software itself is better, too.</p>
         </section>
         <section class="context">
-          <p>I spend an absurd amount of time thinking about what context to give my agents.</p>
-          <h2>Ironically, half the time <em>I’m the one who needs more context.</em></h2>
-          <p>I spend a lot more time talking to users nowadays. Two teachers can ask for the exact same “Share” button. One wants to plan a lesson with a colleague. The other would be horrified to open tomorrow’s lesson and find someone else’s edits in it.</p>
-          <p>That conversation changes how I’d store a lesson in the database.</p>
-          <p>I’m also trying to get a sense of where public opinion and politics are headed. What data will people trust an AI with a year from now? What will we be allowed to do with it?</p>
+          <h2>Ironically, I think I need just as much <em>context</em> as my agents do.</h2>
+          <p>I talk to users a lot more now. Say a teacher wants to share a lesson. Would they be thrilled or horrified if a colleague could edit the original?<span class="sharing-options"> Do they want to edit together or send a copy?</span></p>
+          <p>That answer changes how I’d store it in the database.</p>
+          <p>Then there’s the politics of it all. What data will people trust us with a year from now? What will we legally be able to send to a model?</p>
         </section>
       </div>
     </div>
@@ -38,16 +42,16 @@ function tenfold(signal) {
       <h2 id="engineering-title">I’m still an engineer, <em>after all.</em></h2>
       <dl>
         <div>
-          <dt>Infrastructure</dt>
-          <dd>What does Cloudflare offer today that I would’ve built myself a year ago? And given how quickly models are improving, how do I design a system that lets us switch providers without rewriting half the product?</dd>
+          <dt>${engineeringDrawing('stack')}Infrastructure</dt>
+          <dd>What can I offload to Cloudflare? How much of our product breaks if we switch model providers tomorrow?</dd>
         </div>
         <div>
-          <dt>Tools for me and my agents</dt>
-          <dd>I want a live preview so I can tell whether I like a change. I want my agent to have a browser so it can catch the clipped div before I see it. Does the latest model still need an elaborate feedback loop to do that?</dd>
+          <dt>${engineeringDrawing('windows')}Tools for both of us</dt>
+          <dd>I want a live preview to see if I like a change. My agent needs one to catch the clipped div.</dd>
         </div>
         <div>
-          <dt>Best practices</dt>
-          <dd>I keep rethinking what a good code review looks like when we’re shipping this quickly. I’m happy to have an agent check a migration. I still want to talk through whether we need to migrate that data in the first place.</dd>
+          <dt>${engineeringDrawing('review')}Best practices</dt>
+          <dd>I’m rethinking when code review should start. Ideally before an agent writes a migration we didn’t need.</dd>
         </div>
       </dl>
     </section>
@@ -104,10 +108,32 @@ function setupTheme(signal, redraw) {
   apply();
 }
 
+// Repeat the same line weight and ten contours as the initial.
+function engineeringDrawing(shape) {
+  const contours = Array.from({length: 10}, (_, i) => {
+    if (shape === 'stack') {
+      const y = 9 * Math.floor(i / 2) + 3 * i;
+      return `<path transform="translate(0 ${y})" d="M18 48 Q10 44 18 40 L94 5 Q100 2 106 5 L182 40 Q190 44 182 48 L106 83 Q100 86 94 83 Z"/>`;
+    }
+    if (shape === 'windows') {
+      const x = 9 + i * 8;
+      const y = 5 + i * 6;
+      return `<rect x="${x}" y="${y}" width="110" height="84" rx="7"/><path d="M${x} ${y + 16}h110"/>`;
+    }
+    if (i < 5) {
+      const arc = 16 + 8 * i;
+      return `<path d="M6 76 Q100 ${76 - 2*arc} 194 76 Q100 ${76 + 2*arc} 6 76 Z"/>`;
+    }
+    return `<circle cx="100" cy="76" r="${(10-i)*6}" fill="${i === 9 ? 'currentColor' : 'var(--wash)'}"/>`;
+  });
+  return `<svg aria-hidden="true" viewBox="0 0 200 152" fill="none" stroke="currentColor" stroke-width="1.6">${contours.join('')}</svg>`;
+}
+
 // Each of the ten strands follows the same four Bézier segments through three poses.
 function poses(i) {
   const n = (i - 4.5) / 4.5;
-  const row = 250 + 166*n;
+  const row = i < 5 ? 120 : 380;
+  const bend = (i % 5 - 2) * 26;
   return [
     [
       29, 321 + 26*n,
@@ -124,17 +150,19 @@ function poses(i) {
       450, 155 + 95*n, 436, 250, 476, 250
     ],
     [
-      24, 250,
-      52, 250, 72, 250, 98, 250,
-      203, 250, 184, row, 299, row,
-      335, row, 345, row, 395, row,
-      420, row, 451, row, 474, row
+      42, 250,
+      68, 250, 94, 250, 119, 250,
+      245 + bend, 250, 204 + bend, row, 360, row,
+      375, row, 393, row, 411, row,
+      425, row, 443, row, 458, row
     ]
   ];
 }
 
 function drawThreads(signal) {
   const canvas = portfolio.querySelector('canvas');
+  const drawing = portfolio.querySelector('.drawing');
+  const branches = drawing.querySelector('.branches');
   const ctx = canvas.getContext('2d');
   const scenes = Array.from(portfolio.querySelectorAll('.story section'));
   const strands = Array.from({length: 10}, (_,i) => poses(i));
@@ -143,8 +171,8 @@ function drawThreads(signal) {
   function draw() {
     const y = scrollY + innerHeight/2;
     if (compact.matches) {
-      const offset = Math.max(0, scenes[0].offsetHeight - canvas.parentElement.clientHeight - 111 - scrollY);
-      canvas.parentElement.style.setProperty('--offset', offset + 'px');
+      const offset = Math.max(0, scenes[0].offsetHeight - drawing.clientHeight - 111 - scrollY);
+      drawing.style.setProperty('--offset', offset + 'px');
     }
     const stage = y < centers[1] ? 0 : 1;
     const t = Math.max(0, Math.min(1, (y-centers[stage])/(centers[stage+1]-centers[stage])));
@@ -153,7 +181,8 @@ function drawThreads(signal) {
     ctx.strokeStyle = ctx.fillStyle = getComputedStyle(canvas).color;
     ctx.lineCap = 'round';
     const fan = stage === 1 ? mix : 0;
-    ctx.lineWidth = 3.1 - fan;
+    branches.style.opacity = Math.max(0, (fan - .85) / .15);
+    ctx.lineWidth = 3.1;
     for (const strand of strands) {
       const points = strand[stage].map((v,i) => v + (strand[stage+1][i]-v)*mix);
       ctx.beginPath();
@@ -164,9 +193,14 @@ function drawThreads(signal) {
       ctx.stroke();
       if (fan) {
         ctx.beginPath();
-        ctx.arc(points[24],points[25],6*fan,0,Math.PI*2);
+        ctx.arc(points[24],points[25],8*fan,0,Math.PI*2);
         ctx.fill();
       }
+    }
+    if (fan) {
+      ctx.beginPath();
+      ctx.arc(24 + 18*fan, 250, 8*fan, 0, Math.PI*2);
+      ctx.fill();
     }
   }
   function position() {
