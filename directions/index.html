@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Eli Slothower</title>
+  <link rel="icon" type="image/svg+xml" href="eli.svg">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="tenfold.css">
+  <link rel="stylesheet" href="orbit.css">
+  <script defer src="sculpture.js"></script>
+  <script defer src="pages.js"></script>
+  <script defer src="tenfold.js"></script>
+  <script defer src="preview.js"></script>
+</head>
+<body>
+  <main id="portfolio" tabindex="-1"></main>
+  <nav id="preview" aria-label="Compare designs">
+    <div id="choices" hidden></div>
+    <button aria-label="Previous design" data-step="-1"><i></i></button>
+    <button id="picker" aria-expanded="false" aria-controls="choices"></button>
+    <button aria-label="Next design" data-step="1"><i></i></button>
+  </nav>
+</body>
+</html>

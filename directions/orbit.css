@@ -1,0 +1,43 @@
+.orbit { background: #101113; color: #f3f3f0; --acid: #d4ff68; }
+.orbit canvas {
+  position: fixed; top: 50%; left: 72%; width: min(58vw, 96vh); aspect-ratio: 1;
+  translate: -50% -50%; pointer-events: none;
+}
+.orbit .index {
+  position: fixed; z-index: 1; left: 6.5vw; top: 0; padding: 5svh 0;
+  background: linear-gradient(#101113 65%, transparent); width: 38vw;
+  display: flex; align-items: center; gap: 2.4vw;
+}
+.orbit .index, .orbit .down, .orbit .contacts, .orbit .back {
+  text-transform: uppercase; letter-spacing: .045em; font: 13px Mono, monospace;
+}
+.orbit .index button { color: #b5b5b7; text-transform: inherit; padding: 9px 0; }
+.orbit .index button[aria-current], .orbit .index button:hover, .orbit .down, .orbit a:hover, .orbit .back { color: var(--acid); }
+.orbit .index button[aria-current]:before {
+  content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+  margin-right: .6em; vertical-align: .12em; background: currentColor; box-shadow: 0 0 10px #d4ff6850;
+}
+.orbit section {
+  position: relative; display: flex; align-items: center; min-height: 100svh;
+  padding: 16svh 0 16svh 6.5vw; font-size: clamp(20px, 1.58vw, 32px);
+  font-weight: 370; line-height: 1.42; letter-spacing: -.032em;
+}
+.orbit section > div { width: 38vw; }
+.orbit h1, .orbit h2 { font-weight: 400; letter-spacing: -.073em; margin: 0 0 .4em -.045em; line-height: 1; }
+.orbit h1 { font-size: 7.9vw; }
+.orbit h2 { font-size: 5.4vw; }
+.orbit p { color: #d1d1d3; }
+.orbit p + p, .orbit p + h2 { margin-top: 1em; }
+.orbit .contacts { --accent: var(--acid); margin-top: 3em; }
+.orbit .down { position: absolute; bottom: 9svh; }
+.orbit .back { margin-top: 3em; }
+@media(max-width: 800px) {
+  .orbit .index { inset: 0 0 auto; width: 100%; padding: 18px 5vw 25px; justify-content: space-between; font-size: 11px; background: linear-gradient(#101113 55%, transparent); }
+  .orbit canvas { left: 50%; top: 26svh; width: min(86vw, 43svh); }
+  .orbit section { align-items: start; padding: 47svh 7vw 130px; font-size: 18px; }
+  .orbit section > div { width: 100%; padding-bottom: 1.2em; background: #101113; box-shadow: 0 0 28px 24px #101113; }
+  .orbit h1 { font-size: 16vw; }
+  .orbit h2 { font-size: 11vw; }
+  .orbit .contacts { margin-top: 2em; }
+  .orbit .down { position: static; margin-top: 2em; }
+}
