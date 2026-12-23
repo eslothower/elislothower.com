@@ -14,7 +14,6 @@ function tenfold(signal) {
       <div class="drawing" aria-hidden="true">
         <div class="diagram">
           <canvas></canvas>
-          <div class="outputs"><span>Spec<span class="suffix">ification</span></span><span>Implementation</span><span>Test suite</span></div>
           <div class="checks"><span>Who benefits?</span><span>What could break?</span><span>How do I verify it?</span></div>
         </div>
       </div>
@@ -22,9 +21,9 @@ function tenfold(signal) {
         <section class="intro">
           <h1>Hi, I’m Eli<span>.</span></h1>
           <p>I’m a software engineer at ${coteach}. I help decide what we build and design the systems behind it.</p>
-          <p>I studied computer science at Carnegie Mellon and worked on national security at Lockheed Martin Space.</p>
+          <p>I studied computer science at <a href="https://www.cmu.edu/" target="_blank" rel="noopener">Carnegie Mellon</a> and worked on national security at <a href="https://www.lockheedmartin.com/en-us/who-we-are/business-areas/space.html" target="_blank" rel="noopener">Lockheed Martin Space</a>.</p>
           ${contacts}
-          <button class="down" data-to="1">On software engineering</button>
+          <button class="down" data-to="1">On software engineering &amp; agents</button>
         </section>
         <section class="shift">
           <h2>I think AI has <em>raised the bar</em> for software engineers.</h2>
@@ -153,11 +152,9 @@ function animateIdea(signal) {
   draw();
 }
 
-// Each of the ten strands follows the same four Bézier segments through three poses.
+// Each of the ten strands follows the same four Bézier segments from the initial to the three questions.
 function poses(i) {
   const n = (i - 4.5) / 4.5;
-  const row = i < 5 ? 120 : 380;
-  const bend = (i % 5 - 2) * 26;
   // Each turn has a shared vertical tangent. The strands meet horizontally at the midpoint.
   const right = 404 + 53*n;
   const left = 500 - right;
@@ -173,13 +170,6 @@ function poses(i) {
       409 + 16*n, 332 - 20*n, 443, 300 + 26*n, 474, 270 + 24*n
     ],
     [
-      42, 250,
-      68, 250, 94, 250, 119, 250,
-      245 + bend, 250, 204 + bend, row, 360, row,
-      375, row, 393, row, 411, row,
-      425, row, 443, row, 458, row
-    ],
-    [
       42, 102,
       200, 102 - spread, right, 102 - spread, right, 176,
       right, 176 + handle, 322, 250, 250, 250,
@@ -192,7 +182,6 @@ function poses(i) {
 function drawThreads(signal) {
   const canvas = portfolio.querySelector('canvas');
   const drawing = portfolio.querySelector('.drawing');
-  const outputs = drawing.querySelector('.outputs');
   const checks = drawing.querySelector('.checks');
   const ctx = canvas.getContext('2d');
   const scenes = Array.from(portfolio.querySelectorAll('.story section'));
@@ -205,16 +194,12 @@ function drawThreads(signal) {
       drawing.style.setProperty('--offset', offset + 'px');
     }
     if (scrollY > end) return;
-    const stage = y < centers[1] ? 0 : 1;
-    const t = Math.max(0, Math.min(1, (y-centers[stage])/(centers[stage+1]-centers[stage])));
+    const t = Math.max(0, Math.min(1, (y-centers[0])/(centers[1]-centers[0])));
     const mix = reducedMotion.matches ? Math.round(t) : t*t*(3-2*t);
     ctx.clearRect(0,0,500,500);
     ctx.strokeStyle = ctx.fillStyle = getComputedStyle(canvas).color;
     ctx.lineCap = 'round';
-    const step = stage + mix;
-    const labelOpacity = distance => Math.max(0, Math.min(1, (0.2 - distance) / .14));
-    outputs.style.opacity = labelOpacity(Math.abs(step - 1));
-    checks.style.opacity = labelOpacity(2 - step);
+    checks.style.opacity = Math.max(0, Math.min(1, (mix - .8) / .14));
     ctx.lineWidth = 3.1;
     function dot(x, y, scale) {
       ctx.beginPath();
@@ -222,17 +207,19 @@ function drawThreads(signal) {
       ctx.fill();
     }
     for (const strand of strands) {
-      const points = strand[stage].map((v,i) => v + (strand[stage+1][i]-v)*mix);
+      const points = strand[0].map((v,i) => v + (strand[1][i]-v)*mix);
       ctx.beginPath();
       ctx.moveTo(points[0], points[1]);
       for (let i = 2; i < points.length; i += 6) {
         ctx.bezierCurveTo(...points.slice(i, i+6));
       }
       ctx.stroke();
-      if (step) dot(points[24], points[25], Math.min(step, 1));
+      if (mix) {
+        dot(points[0], points[1], mix);
+        dot(points[24], points[25], mix);
+      }
     }
-    if (step) dot(29 + 13*Math.min(step,1), stage ? 250 - 145*mix : 321 - 71*mix, Math.min(step, 1));
-    if (stage) dot(250, 250, mix);
+    if (mix) dot(250, 250, mix);
   }
   function position() {
     cancelAnimationFrame(frame);
