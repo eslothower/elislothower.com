@@ -37,11 +37,17 @@
 .drawing { grid-area: 1/2; position: sticky; top: 0; height: 100svh; display: grid; place-items: center; }
 .diagram { position: relative; width: min(100%, 80svh); margin-left: 8%; container-type: inline-size; }
 .drawing canvas { display: block; color: var(--blue); width: 100%; aspect-ratio: 1; height: auto; }
-.branches { opacity: 0; font-size: max(15px, 5.6cqw); font-weight: 510; letter-spacing: -.045em; line-height: 1; }
-.branches span { position: absolute; right: 7%; white-space: nowrap; }
-.branches span:first-child { left: 4%; bottom: 61%; }
-.branches span:nth-child(2) { bottom: 81%; }
-.branches span:last-child { top: 81%; }
+.outputs, .checks { opacity: 0; font-size: max(14px, 5.2cqw); font-weight: 510; letter-spacing: -.04em; line-height: 1; }
+.outputs > span, .checks span { position: absolute; white-space: nowrap; }
+.outputs > span:first-child { left: 4%; bottom: 61%; }
+.outputs > span:nth-child(2) { right: 7%; bottom: 81%; }
+.outputs > span:last-child { right: 7%; top: 81%; }
+.checks span:first-child { left: 7%; bottom: 89%; }
+.checks span:nth-child(2) { right: 48%; bottom: 54%; }
+.checks span:last-child { right: 7%; top: 89%; }
+@container (max-width: 252px) {
+  .outputs .suffix { display: none; }
+}
 .diagram-description { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .story { grid-area: 1/1; }
 .story section {
@@ -72,6 +78,18 @@
   margin: 0;
 }
 .engineering svg { display: block; width: 62%; margin: 0 auto 1.4em; color: var(--blue); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .engineering svg { overflow: visible; }
+  .engineering g {
+    transform-origin: center;
+    transition: transform .42s cubic-bezier(.2,.75,.2,1);
+  }
+  .engineering dl > div:hover .stack g { transform: translateY(calc(var(--offset) * 2.6px)); }
+  .engineering dl > div:hover .windows g { transform: rotate(calc(var(--offset) * 1.7deg)); }
+  .engineering dl > div:hover .review g {
+    transform: translateY(calc(var(--offset) * 1.65px)) rotate(-3deg);
+  }
+}
 .engineering dt { font-size: clamp(23px, 2.3vw, 42px); font-weight: 500; line-height: 1.1; letter-spacing: -.05em; }
 .engineering dd { margin: .75em 0 0; text-wrap: pretty; }
 .tenfold em { font-style: normal; font-weight: 620; }
@@ -114,19 +132,14 @@
 .intersection { margin: 12svh auto 0; text-align: center; }
 .intersection figcaption { display: flex; justify-content: space-between; font-weight: 510; font-size: 1.18em; }
 .intersection span { width: 40%; text-wrap: balance; }
-.intersection span:last-child, .intersection p, .afternoon em { color: var(--blue); }
+.intersection span:last-child, .intersection p { color: var(--blue); }
 .intersection svg { display: block; width: 100%; margin: 1em 0 1.65em; }
-.idea .afternoon { margin-inline: auto; text-align: center; }
-@supports (animation-timeline: view()) {
-  .intersection svg { view-timeline-name: --meeting; }
-  .intersection path {
-    stroke-dasharray: 1;
-    animation: meet linear both;
-    animation-timeline: --meeting;
-    animation-range: entry 0% cover 39%;
-  }
-  @keyframes meet { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.outlook {
+  display: grid; grid-template-columns: 1.35fr 1fr; align-items: baseline; gap: 8%;
+  margin-top: clamp(96px, 20svh, 250px);
 }
+.outlook h2 { font-size: clamp(32px, 3.5vw, 68px); line-height: 1.12; }
+.outlook p { max-width: 23em; }
 .tenfold footer {
   display: flex; flex-wrap: wrap; gap: 1.5em; justify-content: space-between;
   margin: 0 var(--pad); border-top: 1px solid color-mix(in srgb, currentColor 24%, transparent); padding: 1.6em 0 110px;
@@ -165,6 +178,9 @@
   .intersection figcaption { font-size: .9em; line-height: 1.2; }
   .intersection span { width: 43%; }
   .intersection svg { stroke-width: 4; }
+  .outlook { grid-template-columns: 1fr; gap: 1.3em; margin-top: 13svh; }
+  .outlook h2 { font-size: min(8vw, 44px); }
+  .checks span:nth-child(2) { right: 46%; }
 }
 @media (min-width: 540px) and (max-width: 760px) and (max-height: 540px) {
   .tenfold { --pad: 5vw; font-size: 16px; }
@@ -176,5 +192,5 @@
   .tenfold .down { bottom: 38px; }
   .drawing { grid-area: 1/2; height: 100svh; transform: none; background: none; }
   .diagram { width: min(100%, 76svh); margin-left: 4%; }
-  .branches { font-size: 5.6cqw; }
+  .outputs, .checks { font-size: 5.3cqw; }
 }

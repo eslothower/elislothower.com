@@ -15,7 +15,7 @@ const background = 'I used to work on national security at Lockheed Martin Space
 const byHand = 'I don’t write a single line of code by hand anymore.';
 const confession = 'In fact, I’ve lost a good amount of the programming ability I once had, which is a little sad considering how much time I spent acquiring it.';
 const change = 'What’s interesting, though, is that I think I’m a significantly better software engineer today than I’ve ever been.';
-const team = 'We use AI to write just about everything at Coteach. We’re shipping software at a pace I’ve never seen before, and honestly, I think the software itself is better, too.';
+const team = 'At Coteach, I use AI agents to implement and test features.';
 const questions = [
   'If a teacher edits a lesson they’ve already shared, who sees the changes?',
   'It matters quite a bit whether we’re sharing a link or making a copy. That distinction has to make as much sense to the person clicking “Share” as it does in the database.',

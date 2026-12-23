@@ -14,7 +14,8 @@ function tenfold(signal) {
       <div class="drawing" aria-hidden="true">
         <div class="diagram">
           <canvas></canvas>
-          <div class="branches"><span>One change</span><span>Who does it help?</span><span>What could break?</span></div>
+          <div class="outputs"><span>Spec<span class="suffix">ification</span></span><span>Implementation</span><span>Test suite</span></div>
+          <div class="checks"><span>Who benefits?</span><span>What could break?</span><span>How do I verify it?</span></div>
         </div>
       </div>
       <div class="story">
@@ -23,18 +24,17 @@ function tenfold(signal) {
           <p>I’m a software engineer at ${coteach}. I help decide what we build and design the systems behind it.</p>
           <p>I studied computer science at Carnegie Mellon and worked on national security at Lockheed Martin Space.</p>
           ${contacts}
-          <button class="down" data-to="1">Some thoughts on AI</button>
+          <button class="down" data-to="1">How I work</button>
         </section>
         <section class="shift">
-          <h2>I don’t think I’ve ever had <em>this much fun</em> building software.</h2>
-          <p>AI writes all of my code nowadays. At Coteach we’re shipping faster than ever and, honestly, I think the software’s better too.</p>
-          <p>Sure, AI is another rung on the abstraction ladder. But it’s one hell of a jump when the next programming language is whichever one you already speak.</p>
+          <h2>Natural language is now a <em>programming interface.</em></h2>
+          <p>You can build software to solve a problem you know well without learning a programming language.</p>
+          <p>I specify behavior and constraints. AI agents write my code and tests. I evaluate both.</p>
         </section>
         <section class="context">
-          <p>I love that just about anyone can build software now.</p>
-          <h2>Ironically, <em>the more I know</em> about something, the more I get out of my agents.</h2>
-          <span class="diagram-description">One change. Who does it help? What could break?</span>
-          <p>I need context just as badly as they do. Understanding the architecture helps. So does spending a lot more time talking to users.</p>
+          <h2>The more I know about a problem, <em>the more I get out of my agents.</em></h2>
+          <span class="diagram-description">Who benefits? What could break? How do I verify it?</span>
+          <p>I talk to users about how they work, then trace a proposed change through the system to find dependencies and failure modes.</p>
         </section>
       </div>
     </div>
@@ -42,29 +42,29 @@ function tenfold(signal) {
       <dl>
         <div>
           <dt>${engineeringDrawing('stack')}Infrastructure</dt>
-          <dd>What can Cloudflare handle for us? How painful would it be to switch model providers tomorrow?</dd>
+          <dd>How much application code would change if we switched model providers?</dd>
         </div>
         <div>
-          <dt>${engineeringDrawing('windows')}Tools for both of us</dt>
-          <dd>Every new model has me wondering how much of my elaborate agent setup I can delete.</dd>
+          <dt>${engineeringDrawing('windows')}Agent tooling</dt>
+          <dd>Can a new model handle a task that used to require a custom tool?</dd>
         </div>
         <div>
           <dt>${engineeringDrawing('review')}Code review</dt>
-          <dd>I like reviewing a data migration early enough to ask if we even need one.</dd>
+          <dd>If a migration fails halfway through, can we safely run it again?</dd>
         </div>
       </dl>
     </section>
     <section class="proof">
       <div>
-        <h2>I think we vastly underestimate what our agents can do.</h2>
-        <p>Myself included. So I keep asking mine for a little more.</p>
+        <h2>I ask agents to verify their work.</h2>
+        <p>For offline editing, I want proof that my changes survive a reload in a real browser.</p>
       </div>
       <ol>
-        <li>Let me edit this file offline.</li>
-        <li>Go offline in a real browser.</li>
-        <li>Edit it. Close the tab.</li>
-        <li>Reopen it. Show me the edit.</li>
-        <li>Gone? Fix it and try again.
+        <li>Implement offline editing.</li>
+        <li>Take the browser offline.</li>
+        <li>Edit the document and reload.</li>
+        <li>Compare the saved text to the edit.</li>
+        <li>On failure, fix and retest.
           <svg class="retry" aria-hidden="true" viewBox="0 0 48 180" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M2 177 H16 Q44 177 44 149 V31 Q44 3 16 3 H2"/>
           </svg>
@@ -72,26 +72,30 @@ function tenfold(signal) {
       </ol>
     </section>
     <section class="taste">
-      <p>My agent can show me that every tab works.</p>
-      <h2>Does this feature <em>really</em> need three stacked tab bars?</h2>
-      <p>AI is still pretty horrible at questions of taste, in my opinion. Ask me again in six months.</p>
+      <p>Two people edit the same document offline.</p>
+      <h2>When should they have to <em>resolve a conflict?</em></h2>
+      <p>I’d merge independent edits automatically. If two people rewrite the same sentence, I’d preserve both versions and let them choose.</p>
     </section>
     <section class="idea">
-      <h2>Personally, I think <em>ideas</em> are how I’ll earn my keep.</h2>
-      <p>I want to understand the economics of someone’s industry, the politics surrounding it, and the particularly annoying thing they have to do every Tuesday.</p>
+      <h2>Where I look for <em>ideas</em></h2>
+      <p>I look for workarounds people have come to accept. Changes in cost, policy or model capabilities can make an old problem solvable.</p>
       <figure class="intersection">
         <figcaption>
-          <span>A conversation I had six months ago</span>
-          <span>A model that came out this morning</span>
+          <span>An unmet need</span>
+          <span>A new capability</span>
         </figcaption>
         ${ideaDrawing()}
-        <p>“Wait, I can fix that now.”</p>
+        <p>An idea worth testing</p>
       </figure>
-      <p class="afternoon">And I can call that person back <em>this afternoon</em>, put something in their hands and find out if I was right.</p>
+      <div class="outlook">
+        <h2>I think the hardest part of engineering will be deciding <em>what’s worth building.</em></h2>
+        <p>I’m more ambitious about what I’ll take on with agents. Sometimes I can test an idea with users the same afternoon I think of it.</p>
+      </div>
     </section>
     <footer>${contacts}${topLink}</footer>`;
   bindJumps();
   const redraw = drawThreads(signal);
+  animateIdea(signal);
   setupTheme(signal, redraw);
 }
 
@@ -129,38 +133,74 @@ function setupTheme(signal, redraw) {
 // Repeat the same line weight and ten contours as the initial.
 function engineeringDrawing(shape) {
   const contours = Array.from({length: 10}, (_, i) => {
+    const offset = i - 4.5;
+    let mark;
     if (shape === 'stack') {
       const y = 9 * Math.floor(i / 2) + 3 * i;
-      return `<path transform="translate(0 ${y})" d="M18 48 Q10 44 18 40 L94 5 Q100 2 106 5 L182 40 Q190 44 182 48 L106 83 Q100 86 94 83 Z"/>`;
-    }
-    if (shape === 'windows') {
+      mark = `<path transform="translate(0 ${y})" d="M18 48 Q10 44 18 40 L94 5 Q100 2 106 5 L182 40 Q190 44 182 48 L106 83 Q100 86 94 83 Z"/>`;
+    } else if (shape === 'windows') {
       const x = 9 + i * 8;
       const y = 5 + i * 6;
-      return `<rect x="${x}" y="${y}" width="110" height="84" rx="7"/><path d="M${x} ${y + 16}h110"/>`;
+      mark = `<rect x="${x}" y="${y}" width="110" height="84" rx="7"/><path d="M${x} ${y + 16}h110"/>`;
+    } else {
+      mark = `<path transform="translate(0 ${4*i})" d="M16 55 L75 114 L183 6"/>`;
     }
-    if (i < 5) {
-      const arc = 16 + 8 * i;
-      return `<path d="M6 76 Q100 ${76 - 2*arc} 194 76 Q100 ${76 + 2*arc} 6 76 Z"/>`;
-    }
-    return `<circle cx="100" cy="76" r="${(10-i)*6}" fill="${i === 9 ? 'currentColor' : 'var(--wash)'}"/>`;
+    return `<g style="--offset:${offset}">${mark}</g>`;
   });
-  return `<svg aria-hidden="true" viewBox="0 0 200 152" fill="none" stroke="currentColor" stroke-width="1.6">${contours.join('')}</svg>`;
+  return `<svg class="${shape}" aria-hidden="true" viewBox="0 0 200 152" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6">${contours.join('')}</svg>`;
 }
 
-// The two sets of five strands meet at a single point.
+// Both complete bundles bend toward each other as their endpoints converge.
 function ideaDrawing() {
-  const paths = Array.from({length: 5}, (_, i) => {
-    const d = (i - 2) * 15;
-    return `<path pathLength="1" d="M200 12 C200 ${145+d} ${660+d} ${54-d} ${660+d} 160
-      C${660+d} ${232+d} 500 ${210-d} 500 302"/>`;
-  }).join('');
   return `<svg aria-hidden="true" viewBox="0 0 1000 314" fill="none" stroke-width="2.8">
-    <g stroke="currentColor">${paths}</g>
-    <g transform="translate(1000 0) scale(-1 1)" stroke="var(--blue)">${paths}</g>
-    <circle cx="200" cy="12" r="9" fill="currentColor"/>
-    <circle cx="800" cy="12" r="9" fill="var(--blue)"/>
-    <circle cx="500" cy="302" r="11" fill="var(--blue)"/>
+    <defs>
+      <g id="bundle">
+        ${'<path/>'.repeat(5)}
+        <circle cx="200" cy="12" r="9" fill="currentColor" stroke="none"/>
+        <circle class="tip" cy="302" r="11" fill="currentColor" stroke="none"/>
+      </g>
+    </defs>
+    <use href="#bundle" stroke="currentColor"/>
+    <use href="#bundle" transform="translate(1000 0) scale(-1 1)" color="var(--blue)" stroke="currentColor"/>
   </svg>`;
+}
+
+function animateIdea(signal) {
+  const svg = portfolio.querySelector('.intersection svg');
+  const curves = svg.querySelectorAll('path');
+  const tip = svg.querySelector('.tip');
+  let frame, previous;
+  function draw() {
+    const {top, height} = svg.getBoundingClientRect();
+    const progress = (innerHeight - top) / (innerHeight * .44 + height * .5);
+    const t = reducedMotion.matches ? 1 : Math.max(0, Math.min(1, progress));
+    if (previous === t) return;
+    previous = t;
+    const bend = t*t*(3 - 2*t);
+    const end = 215 + 285 * bend;
+    tip.setAttribute('cx', end);
+    curves.forEach((curve, i) => {
+      const d = (i - 2) * 15;
+      const waist = 125 + 535 * bend + d;
+      const control = end + (1 - bend) * (185 - d);
+      curve.setAttribute('d', `M200 12 C200 ${145+d} ${waist} ${54-d} ${waist} 160
+        C${waist} ${232+d} ${control} ${210-d} ${end} 302`);
+    });
+  }
+  function schedule() {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(draw);
+  }
+  const observer = new ResizeObserver(schedule);
+  observer.observe(portfolio);
+  window.addEventListener('scroll', schedule, {signal, passive: true});
+  window.addEventListener('resize', schedule, {signal});
+  reducedMotion.addEventListener('change', schedule, {signal});
+  signal.addEventListener('abort', () => {
+    cancelAnimationFrame(frame);
+    observer.disconnect();
+  });
+  draw();
 }
 
 // Each of the ten strands follows the same four Bézier segments through three poses.
@@ -177,18 +217,18 @@ function poses(i) {
       409 + 16*n, 332 - 20*n, 443, 300 + 26*n, 474, 270 + 24*n
     ],
     [
-      24, 250,
-      88, 250, 105, 120 + 90*n, 165, 120 + 90*n,
-      242, 120 + 90*n, 247, 380 - 90*n, 306, 380 - 90*n,
-      372, 380 - 90*n, 342, 155 + 95*n, 403, 155 + 95*n,
-      450, 155 + 95*n, 436, 250, 476, 250
-    ],
-    [
       42, 250,
       68, 250, 94, 250, 119, 250,
       245 + bend, 250, 204 + bend, row, 360, row,
       375, row, 393, row, 411, row,
       425, row, 443, row, 458, row
+    ],
+    [
+      42, 105,
+      150, 105, 315 + 54*n, 54 + 42*n, 399 + 44*n, 138,
+      462 + 37*n, 201 - 32*n, 380, 250, 250, 250,
+      120, 250, 38 - 37*n, 299 + 32*n, 101 - 44*n, 362,
+      185 - 54*n, 446 - 42*n, 350, 395, 458, 395
     ]
   ];
 }
@@ -196,7 +236,8 @@ function poses(i) {
 function drawThreads(signal) {
   const canvas = portfolio.querySelector('canvas');
   const drawing = portfolio.querySelector('.drawing');
-  const branches = drawing.querySelector('.branches');
+  const outputs = drawing.querySelector('.outputs');
+  const checks = drawing.querySelector('.checks');
   const ctx = canvas.getContext('2d');
   const scenes = Array.from(portfolio.querySelectorAll('.story section'));
   const strands = Array.from({length: 10}, (_,i) => poses(i));
@@ -214,9 +255,16 @@ function drawThreads(signal) {
     ctx.clearRect(0,0,500,500);
     ctx.strokeStyle = ctx.fillStyle = getComputedStyle(canvas).color;
     ctx.lineCap = 'round';
-    const fan = stage === 1 ? mix : 0;
-    branches.style.opacity = Math.max(0, Math.min(1, (fan - .82) / .16));
+    const step = stage + mix;
+    const labelOpacity = distance => Math.max(0, Math.min(1, (0.2 - distance) / .14));
+    outputs.style.opacity = labelOpacity(Math.abs(step - 1));
+    checks.style.opacity = labelOpacity(2 - step);
     ctx.lineWidth = 3.1;
+    function dot(x, y, scale) {
+      ctx.beginPath();
+      ctx.arc(x, y, 8 * scale, 0, Math.PI * 2);
+      ctx.fill();
+    }
     for (const strand of strands) {
       const points = strand[stage].map((v,i) => v + (strand[stage+1][i]-v)*mix);
       ctx.beginPath();
@@ -225,17 +273,10 @@ function drawThreads(signal) {
         ctx.bezierCurveTo(...points.slice(i, i+6));
       }
       ctx.stroke();
-      if (fan) {
-        ctx.beginPath();
-        ctx.arc(points[24],points[25],8*fan,0,Math.PI*2);
-        ctx.fill();
-      }
+      if (step) dot(points[24], points[25], Math.min(step, 1));
     }
-    if (fan) {
-      ctx.beginPath();
-      ctx.arc(24 + 18*fan, 250, 8*fan, 0, Math.PI*2);
-      ctx.fill();
-    }
+    if (step) dot(29 + 13*Math.min(step,1), stage ? 250 - 145*mix : 321 - 71*mix, Math.min(step, 1));
+    if (stage) dot(250, 250, mix);
   }
   function position() {
     cancelAnimationFrame(frame);
