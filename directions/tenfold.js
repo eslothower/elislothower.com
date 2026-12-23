@@ -24,73 +24,43 @@ function tenfold(signal) {
           <p>I’m a software engineer at ${coteach}. I help decide what we build and design the systems behind it.</p>
           <p>I studied computer science at Carnegie Mellon and worked on national security at Lockheed Martin Space.</p>
           ${contacts}
-          <button class="down" data-to="1">How I work</button>
+          <button class="down" data-to="1">On software engineering</button>
         </section>
         <section class="shift">
-          <h2>Natural language is now a <em>programming interface.</em></h2>
-          <p>You can build software to solve a problem you know well without learning a programming language.</p>
-          <p>I specify behavior and constraints. AI agents write my code and tests. I evaluate both.</p>
+          <h2>I think AI has <em>raised the bar</em> for software engineers.</h2>
+          <p>AI agents write all of my code and tests. The language I do most of my programming in nowadays is English. I don’t think we’ve fully appreciated what that means for just about anyone who’s ever wanted to build software.</p>
+          <p>Ironically, the less code I write by hand, the more useful my computer science degree has become.</p>
         </section>
         <section class="context">
-          <h2>The more I know about a problem, <em>the more I get out of my agents.</em></h2>
+          <h2>The more I know, <em>the more I get out of my agents.</em></h2>
           <span class="diagram-description">Who benefits? What could break? How do I verify it?</span>
-          <p>I talk to users about how they work, then trace a proposed change through the system to find dependencies and failure modes.</p>
+          <p>Understanding how a database handles concurrent writes changes what I ask an agent to test. Keeping up with new models and infrastructure often changes the architecture I’d choose in the first place.</p>
+          <p>I’m constantly pushing my agents to do more. If an agent can implement offline editing, why stop there? Have it open a browser, disconnect, make an edit and reload. Show me the edit survived. If it didn’t, fix it and try again.</p>
         </section>
       </div>
     </div>
-    <section class="engineering" aria-label="Engineering decisions">
-      <dl>
-        <div>
-          <dt>${engineeringDrawing('stack')}Infrastructure</dt>
-          <dd>How much application code would change if we switched model providers?</dd>
-        </div>
-        <div>
-          <dt>${engineeringDrawing('windows')}Agent tooling</dt>
-          <dd>Can a new model handle a task that used to require a custom tool?</dd>
-        </div>
-        <div>
-          <dt>${engineeringDrawing('review')}Code review</dt>
-          <dd>If a migration fails halfway through, can we safely run it again?</dd>
-        </div>
-      </dl>
+    <section class="passage taste">
+      <h2>A lot of what I do now comes down to <em>taste.</em></h2>
+      <p>I could ask an agent to design ten wildly different versions of a dialog asking me to confirm that I want to delete a file. I’m sure I’d have a favorite. Personally, I’d much rather just be able to undo it.</p>
+      <p>Of course, now we have to keep a copy of something we’ve told someone we deleted. For how long? Who has access to it? Depending on what’s in that file, I might actually prefer the dialog.</p>
+      <p>I’m perfectly comfortable letting an agent implement either option. I still think I have a much better feel for which one makes sense for the people using the product, and why. I’d be foolish to assume that’ll always be the case.</p>
     </section>
-    <section class="proof">
-      <div>
-        <h2>I ask agents to verify their work.</h2>
-        <p>For offline editing, I want proof that my changes survive a reload in a real browser.</p>
-      </div>
-      <ol>
-        <li>Implement offline editing.</li>
-        <li>Take the browser offline.</li>
-        <li>Edit the document and reload.</li>
-        <li>Compare the saved text to the edit.</li>
-        <li>On failure, fix and retest.
-          <svg class="retry" aria-hidden="true" viewBox="0 0 48 180" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M2 177 H16 Q44 177 44 149 V31 Q44 3 16 3 H2"/>
-          </svg>
-        </li>
-      </ol>
-    </section>
-    <section class="taste">
-      <p>Two people edit the same document offline.</p>
-      <h2>When should they have to <em>resolve a conflict?</em></h2>
-      <p>I’d merge independent edits automatically. If two people rewrite the same sentence, I’d preserve both versions and let them choose.</p>
-    </section>
-    <section class="idea">
-      <h2>Where I look for <em>ideas</em></h2>
-      <p>I look for workarounds people have come to accept. Changes in cost, policy or model capabilities can make an old problem solvable.</p>
+    <section class="passage idea">
+      <h2>I think the future of software engineering is <em>ideas.</em></h2>
+      <p>I think a lot of really good ideas come from knowing two things that very few people have a reason to know at the same time.</p>
+      <p>Say a new model makes it absurdly cheap to transcribe ten years’ worth of city council meetings. There’s a good chance I’d read the announcement and move on.</p>
+      <p>Now suppose I’d spent yesterday watching a local reporter scrub through hours of video trying to figure out when a particular zoning change was first proposed. I’d have a very different reaction to that announcement.</p>
       <figure class="intersection">
         <figcaption>
-          <span>An unmet need</span>
+          <span>A problem I understand</span>
           <span>A new capability</span>
         </figcaption>
         ${ideaDrawing()}
         <p>An idea worth testing</p>
       </figure>
-      <div class="outlook">
-        <h2>I think the hardest part of engineering will be deciding <em>what’s worth building.</em></h2>
-        <p>I’m more ambitious about what I’ll take on with agents. Sometimes I can test an idea with users the same afternoon I think of it.</p>
-      </div>
+      <p class="outlook">What excites me is that I could probably have that reporter searching the recordings <em>the same afternoon.</em></p>
+      <p>I keep having to reconsider which problems are too ambitious for me to take on. More and more, I’m limited by what I think to ask for.</p>
+      <p>It’s funny how much time I spend figuring out how to give my agents more context. In this case, the single most useful thing I could’ve done as an engineer was spend yesterday with the reporter.</p>
     </section>
     <footer>${contacts}${topLink}</footer>`;
   bindJumps();
@@ -128,26 +98,6 @@ function setupTheme(signal, redraw) {
   system.addEventListener('change', apply, {signal});
   signal.addEventListener('abort', () => delete portfolio.dataset.theme);
   apply();
-}
-
-// Repeat the same line weight and ten contours as the initial.
-function engineeringDrawing(shape) {
-  const contours = Array.from({length: 10}, (_, i) => {
-    const offset = i - 4.5;
-    let mark;
-    if (shape === 'stack') {
-      const y = 9 * Math.floor(i / 2) + 3 * i;
-      mark = `<path transform="translate(0 ${y})" d="M18 48 Q10 44 18 40 L94 5 Q100 2 106 5 L182 40 Q190 44 182 48 L106 83 Q100 86 94 83 Z"/>`;
-    } else if (shape === 'windows') {
-      const x = 9 + i * 8;
-      const y = 5 + i * 6;
-      mark = `<rect x="${x}" y="${y}" width="110" height="84" rx="7"/><path d="M${x} ${y + 16}h110"/>`;
-    } else {
-      mark = `<path transform="translate(0 ${4*i})" d="M16 55 L75 114 L183 6"/>`;
-    }
-    return `<g style="--offset:${offset}">${mark}</g>`;
-  });
-  return `<svg class="${shape}" aria-hidden="true" viewBox="0 0 200 152" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6">${contours.join('')}</svg>`;
 }
 
 // Both complete bundles bend toward each other as their endpoints converge.
@@ -208,6 +158,12 @@ function poses(i) {
   const n = (i - 4.5) / 4.5;
   const row = i < 5 ? 120 : 380;
   const bend = (i % 5 - 2) * 26;
+  // Each turn has a shared vertical tangent. The strands meet horizontally at the midpoint.
+  const right = 404 + 53*n;
+  const left = 500 - right;
+  const spread = 33*n;
+  // Match curvature on either side of each turn despite the unequal lengths.
+  const handle = (74 + spread) * Math.sqrt((right - 322) / (right - 200));
   return [
     [
       29, 321 + 26*n,
@@ -224,11 +180,11 @@ function poses(i) {
       425, row, 443, row, 458, row
     ],
     [
-      42, 105,
-      150, 105, 315 + 54*n, 54 + 42*n, 399 + 44*n, 138,
-      462 + 37*n, 201 - 32*n, 380, 250, 250, 250,
-      120, 250, 38 - 37*n, 299 + 32*n, 101 - 44*n, 362,
-      185 - 54*n, 446 - 42*n, 350, 395, 458, 395
+      42, 102,
+      200, 102 - spread, right, 102 - spread, right, 176,
+      right, 176 + handle, 322, 250, 250, 250,
+      178, 250, left, 324 - handle, left, 324,
+      left, 398 + spread, 300, 398 + spread, 458, 398
     ]
   ];
 }
