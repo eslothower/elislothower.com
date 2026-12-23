@@ -26,48 +26,68 @@ function tenfold(signal) {
           <button class="down" data-to="1">Some thoughts on AI</button>
         </section>
         <section class="shift">
-          <p>These days, AI writes all of my code. ${confession}</p>
-          <h2>What’s interesting, though, is that I think I’m a significantly <em>better</em> software engineer today than I’ve ever been.</h2>
-          <p>Pretty much everyone at Coteach works this way. We’re shipping software at a pace I’ve never seen before, and honestly, I think the software itself is better, too.</p>
+          <h2>I don’t think I’ve ever had <em>this much fun</em> building software.</h2>
+          <p>AI writes all of my code nowadays. At Coteach we’re shipping faster than ever and, honestly, I think the software’s better too.</p>
+          <p>Sure, AI is another rung on the abstraction ladder. But it’s one hell of a jump when the next programming language is whichever one you already speak.</p>
         </section>
         <section class="context">
-          <h2>Ironically, I think I need just as much <em>context</em> as my agents do.</h2>
+          <p>I love that just about anyone can build software now.</p>
+          <h2>Ironically, <em>the more I know</em> about something, the more I get out of my agents.</h2>
           <span class="diagram-description">One change. Who does it help? What could break?</span>
-          <p>I talk to users a lot more now. Say a teacher wants to share a lesson. Would they be thrilled or horrified if a colleague could edit the original?</p>
-          <p>That answer changes how I’d store it in the database.</p>
-          <p>Then there’s the politics of it all. What data will people trust us with a year from now? What will we legally be able to send to a model?</p>
+          <p>I need context just as badly as they do. Understanding the architecture helps. So does spending a lot more time talking to users.</p>
         </section>
       </div>
     </div>
-    <section class="engineering" aria-labelledby="engineering-title">
-      <h2 id="engineering-title">I’m still an engineer, <em>after all.</em></h2>
+    <section class="engineering" aria-label="Engineering decisions">
       <dl>
         <div>
           <dt>${engineeringDrawing('stack')}Infrastructure</dt>
-          <dd>What can I offload to Cloudflare? How much of our product breaks if we switch model providers tomorrow?</dd>
+          <dd>What can Cloudflare handle for us? How painful would it be to switch model providers tomorrow?</dd>
         </div>
         <div>
           <dt>${engineeringDrawing('windows')}Tools for both of us</dt>
-          <dd>I want a live preview to see if I like a change. My agent needs one to catch the clipped div.</dd>
+          <dd>Every new model has me wondering how much of my elaborate agent setup I can delete.</dd>
         </div>
         <div>
-          <dt>${engineeringDrawing('review')}Best practices</dt>
-          <dd>I’m rethinking when code review should start. Ideally before an agent writes a migration we didn’t need.</dd>
+          <dt>${engineeringDrawing('review')}Code review</dt>
+          <dd>I like reviewing a data migration early enough to ask if we even need one.</dd>
         </div>
       </dl>
     </section>
+    <section class="proof">
+      <div>
+        <h2>I think we vastly underestimate what our agents can do.</h2>
+        <p>Myself included. So I keep asking mine for a little more.</p>
+      </div>
+      <ol>
+        <li>Let me edit this file offline.</li>
+        <li>Go offline in a real browser.</li>
+        <li>Edit it. Close the tab.</li>
+        <li>Reopen it. Show me the edit.</li>
+        <li>Gone? Fix it and try again.
+          <svg class="retry" aria-hidden="true" viewBox="0 0 48 180" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M2 177 H16 Q44 177 44 149 V31 Q44 3 16 3 H2"/>
+          </svg>
+        </li>
+      </ol>
+    </section>
     <section class="taste">
-      <h2>Taste</h2>
-      <p>Figuring out what’s worth keeping, what’s bothering me, and, more importantly, <em>why</em> it’s bothering me is a surprisingly large part of my job these days. I still think AI is pretty horrible at it.</p>
+      <p>My agent can show me that every tab works.</p>
+      <h2>Does this feature <em>really</em> need three stacked tab bars?</h2>
+      <p>AI is still pretty horrible at questions of taste, in my opinion. Ask me again in six months.</p>
     </section>
     <section class="idea">
-      <p>${rethink}</p>
-      <h2>So what happens when AI develops <em>good taste?</em></h2>
-      <p>${ideas}</p>
-    </section>
-    <section class="future">
-      <p>${future}</p>
-      <h2>${ending}</h2>
+      <h2>Personally, I think <em>ideas</em> are how I’ll earn my keep.</h2>
+      <p>I want to understand the economics of someone’s industry, the politics surrounding it, and the particularly annoying thing they have to do every Tuesday.</p>
+      <figure class="intersection">
+        <figcaption>
+          <span>A conversation I had six months ago</span>
+          <span>A model that came out this morning</span>
+        </figcaption>
+        ${ideaDrawing()}
+        <p>“Wait, I can fix that now.”</p>
+      </figure>
+      <p class="afternoon">And I can call that person back <em>this afternoon</em>, put something in their hands and find out if I was right.</p>
     </section>
     <footer>${contacts}${topLink}</footer>`;
   bindJumps();
@@ -127,6 +147,22 @@ function engineeringDrawing(shape) {
   return `<svg aria-hidden="true" viewBox="0 0 200 152" fill="none" stroke="currentColor" stroke-width="1.6">${contours.join('')}</svg>`;
 }
 
+// The two sets of five strands meet at a single point.
+function ideaDrawing() {
+  const paths = Array.from({length: 5}, (_, i) => {
+    const d = (i - 2) * 15;
+    return `<path pathLength="1" d="M200 12 C200 ${145+d} ${660+d} ${54-d} ${660+d} 160
+      C${660+d} ${232+d} 500 ${210-d} 500 302"/>`;
+  }).join('');
+  return `<svg aria-hidden="true" viewBox="0 0 1000 314" fill="none" stroke-width="2.8">
+    <g stroke="currentColor">${paths}</g>
+    <g transform="translate(1000 0) scale(-1 1)" stroke="var(--blue)">${paths}</g>
+    <circle cx="200" cy="12" r="9" fill="currentColor"/>
+    <circle cx="800" cy="12" r="9" fill="var(--blue)"/>
+    <circle cx="500" cy="302" r="11" fill="var(--blue)"/>
+  </svg>`;
+}
+
 // Each of the ten strands follows the same four Bézier segments through three poses.
 function poses(i) {
   const n = (i - 4.5) / 4.5;
@@ -164,14 +200,14 @@ function drawThreads(signal) {
   const ctx = canvas.getContext('2d');
   const scenes = Array.from(portfolio.querySelectorAll('.story section'));
   const strands = Array.from({length: 10}, (_,i) => poses(i));
-  const compact = matchMedia('(max-width: 760px)');
-  let centers, frame, visible = true;
+  let centers, frame, end, stacked;
   function draw() {
     const y = scrollY + innerHeight/2;
-    if (compact.matches) {
+    if (stacked) {
       const offset = Math.max(0, scenes[0].offsetHeight - drawing.clientHeight - 111 - scrollY);
       drawing.style.setProperty('--offset', offset + 'px');
     }
+    if (scrollY > end) return;
     const stage = y < centers[1] ? 0 : 1;
     const t = Math.max(0, Math.min(1, (y-centers[stage])/(centers[stage+1]-centers[stage])));
     const mix = reducedMotion.matches ? Math.round(t) : t*t*(3-2*t);
@@ -179,7 +215,7 @@ function drawThreads(signal) {
     ctx.strokeStyle = ctx.fillStyle = getComputedStyle(canvas).color;
     ctx.lineCap = 'round';
     const fan = stage === 1 ? mix : 0;
-    branches.style.opacity = Math.max(0, (fan - .85) / .15);
+    branches.style.opacity = Math.max(0, Math.min(1, (fan - .82) / .16));
     ctx.lineWidth = 3.1;
     for (const strand of strands) {
       const points = strand[stage].map((v,i) => v + (strand[stage+1][i]-v)*mix);
@@ -202,32 +238,26 @@ function drawThreads(signal) {
     }
   }
   function position() {
-    if (visible) {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(draw);
-    }
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(draw);
   }
   function measure() {
     const size = Math.round(canvas.clientWidth * Math.min(devicePixelRatio, 3));
     canvas.width = canvas.height = size;
     ctx.setTransform(size/500,0,0,size/500,0,0);
     centers = scenes.map(scene => scene.getBoundingClientRect().top + scrollY + scene.offsetHeight/2);
-    if (compact.matches) centers[0] = innerHeight/2;
+    end = scenes.at(-1).getBoundingClientRect().bottom + scrollY;
+    stacked = getComputedStyle(drawing).gridColumnStart === '1';
+    if (stacked) centers[0] = innerHeight/2;
     draw();
   }
   const resize = new ResizeObserver(measure);
   resize.observe(portfolio.querySelector('.story'));
   resize.observe(canvas);
-  const intersection = new IntersectionObserver(entries => {
-    visible = entries[0].isIntersecting;
-    position();
-  });
-  intersection.observe(canvas);
   window.addEventListener('scroll', position, {signal, passive:true});
   reducedMotion.addEventListener('change', position, {signal});
   signal.addEventListener('abort', () => {
     cancelAnimationFrame(frame);
-    intersection.disconnect();
     resize.disconnect();
   });
   measure();
