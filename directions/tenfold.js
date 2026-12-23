@@ -14,7 +14,7 @@ function tenfold(signal) {
       <div class="drawing" aria-hidden="true">
         <div class="diagram">
           <canvas></canvas>
-          <div class="branches"><span>Share</span><span>Edit together</span><span>Send a copy</span></div>
+          <div class="branches"><span>One change</span><span>Who does it help?</span><span>What could break?</span></div>
         </div>
       </div>
       <div class="story">
@@ -32,7 +32,8 @@ function tenfold(signal) {
         </section>
         <section class="context">
           <h2>Ironically, I think I need just as much <em>context</em> as my agents do.</h2>
-          <p>I talk to users a lot more now. Say a teacher wants to share a lesson. Would they be thrilled or horrified if a colleague could edit the original?<span class="sharing-options"> Do they want to edit together or send a copy?</span></p>
+          <span class="diagram-description">One change. Who does it help? What could break?</span>
+          <p>I talk to users a lot more now. Say a teacher wants to share a lesson. Would they be thrilled or horrified if a colleague could edit the original?</p>
           <p>That answer changes how I’d store it in the database.</p>
           <p>Then there’s the politics of it all. What data will people trust us with a year from now? What will we legally be able to send to a model?</p>
         </section>
@@ -55,10 +56,8 @@ function tenfold(signal) {
         </div>
       </dl>
     </section>
-    ${draftGallery()}
     <section class="taste">
-      <p>The funny thing is, Wildflower was my favorite. I wanted to keep the way the page changed as I scrolled through it. The flower itself was the first thing I wanted to get rid of.</p>
-      <h2>Taste.</h2>
+      <h2>Taste</h2>
       <p>Figuring out what’s worth keeping, what’s bothering me, and, more importantly, <em>why</em> it’s bothering me is a surprisingly large part of my job these days. I still think AI is pretty horrible at it.</p>
     </section>
     <section class="idea">
@@ -74,7 +73,6 @@ function tenfold(signal) {
   bindJumps();
   const redraw = drawThreads(signal);
   setupTheme(signal, redraw);
-  setupReviews();
 }
 
 function setupTheme(signal, redraw) {

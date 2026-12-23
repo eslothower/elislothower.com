@@ -38,11 +38,11 @@
 .diagram { position: relative; width: min(100%, 80svh); margin-left: 8%; container-type: inline-size; }
 .drawing canvas { display: block; color: var(--blue); width: 100%; aspect-ratio: 1; height: auto; }
 .branches { opacity: 0; font-size: max(15px, 5.6cqw); font-weight: 510; letter-spacing: -.045em; line-height: 1; }
-.branches span { position: absolute; right: 7%; }
+.branches span { position: absolute; right: 7%; white-space: nowrap; }
 .branches span:first-child { left: 7%; bottom: 55%; }
 .branches span:nth-child(2) { bottom: 81%; }
 .branches span:last-child { top: 81%; }
-.sharing-options { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.diagram-description { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .story { grid-area: 1/1; }
 .story section {
   min-height: 100svh; display: flex; flex-direction: column;
@@ -81,15 +81,17 @@
   padding: 15svh var(--pad);
 }
 .idea h2, .future h2 { font: 480 clamp(50px, 6.15vw, 112px)/1.035 DM,sans-serif; letter-spacing: -.066em; }
-.tenfold h2 em { font-style: normal; }
-.idea h2 em { font: italic 1.17em/.9 Display,serif; letter-spacing: -.03em; }
+.tenfold em { font-style: normal; font-weight: 620; }
 .idea p { max-width: 26em; justify-self: end; font-size: 1.13em; }
-.taste { min-height: 100svh; background: #153bfa; color: #faf9f4; display: grid; align-content: center; gap: 4svh; padding: 14svh var(--pad); }
+.taste {
+  display: grid; grid-template-columns: 1fr 1.5fr; align-items: baseline;
+  padding: clamp(68px, 12svh, 160px) var(--pad);
+  background: #153bfa; color: #faf9f4;
+}
 .tenfold[data-theme="dark"] .taste { background: #172568; }
 .taste ::selection { color: #153bfa; background: #faf9f4; }
-.taste p { max-width: 24em; }
-.taste p:last-child { justify-self: end; }
-.taste h2 { font: italic min(36vw,48svh)/1 Display,serif; text-align: center; letter-spacing: -.055em; }
+.taste p { max-width: 26em; font-size: 1.2em; }
+.taste h2 { font-size: clamp(42px, 5vw, 88px); letter-spacing: -.06em; }
 .idea p:first-child { justify-self: start; }
 .future { padding: 12svh var(--pad) 18svh; }
 .future p { font-size: 1.25em; max-width: 26em; }
@@ -122,7 +124,14 @@
   .engineering svg { position: absolute; top: .14em; left: 0; width: 26%; }
   .engineering dd { margin-top: .55em; }
   .idea h2, .future h2 { font-size: 10.2vw; }
-  .taste h2 { font-size: 40vw; }
-  .taste { min-height: 100svh; }
+  .taste { grid-template-columns: 1fr; gap: 1.3em; }
+  .taste h2 { font-size: 10vw; }
+  .taste p { font-size: 1.1em; }
   .tenfold .idea { gap: 8svh; }
+}
+@media (min-width: 500px) and (max-width: 760px) and (max-height: 540px) {
+  .branches span { right: auto; left: 100%; bottom: auto; transform: translateY(-50%); }
+  .branches span:first-child { left: auto; right: 100%; bottom: auto; top: 50%; }
+  .branches span:nth-child(2) { bottom: auto; top: 24%; }
+  .branches span:last-child { top: 76%; }
 }
